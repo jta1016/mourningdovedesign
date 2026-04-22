@@ -23,8 +23,8 @@ export function Footer() {
             rel="noopener noreferrer"
             className="flex items-center gap-2 hover:text-foreground transition-colors"
           >
-            @mourningdovedesign
             <Instagram size={16} />
+            @mourningdovedesign
           </a>
         </div>
         <div className="flex items-center justify-center gap-6 text-xs text-muted-foreground tracking-wide uppercase">
