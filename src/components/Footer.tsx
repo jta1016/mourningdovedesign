@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Mail, Instagram } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,7 +10,8 @@ export function Footer() {
           Bespoke Floral Studio
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-muted-foreground mb-8">
-          <a href="mailto:mourningdovecj@gmail.com" className="hover:text-foreground transition-colors">
+          <a href="mailto:mourningdovecj@gmail.com" className="flex items-center gap-2 hover:text-foreground transition-colors">
+            <Mail size={16} />
             mourningdovecj@gmail.com
           </a>
           <span className="hidden sm:inline">·</span>
@@ -17,9 +19,10 @@ export function Footer() {
             href="https://instagram.com/mourningdovedesign"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground transition-colors"
+            className="flex items-center gap-2 hover:text-foreground transition-colors"
           >
             @mourningdovedesign
+            <Instagram size={16} />
           </a>
         </div>
         <div className="flex items-center justify-center gap-6 text-xs text-muted-foreground tracking-wide uppercase">
