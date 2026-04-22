@@ -1,7 +1,7 @@
 @import "tailwindcss" source(none);
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
 @source "../src";
 @import "tw-animate-css";
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
 
 @custom-variant dark (&:is(.dark *));
 
@@ -147,5 +147,12 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+    background-image:
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-background) 88%, transparent), color-mix(in oklab, var(--color-background) 94%, transparent)),
+      url('/images/background2.png');
+    background-size: cover, 960px auto;
+    background-position: center top, center top;
+    background-repeat: no-repeat, repeat-y;
+    background-attachment: scroll, fixed;
   }
 }

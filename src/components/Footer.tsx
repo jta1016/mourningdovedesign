@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Instagram } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/dove-logo.svg";
 
 export function Footer() {
   return (
     <footer className="border-t border-border/50 bg-secondary/30">
       <div className="max-w-6xl mx-auto px-6 py-16 text-center">
-        <img src={logo} alt="Mourning Dove Design logo" className="h-12 w-12 mx-auto mb-4 opacity-70" />
+        <img src={logo} alt="Mourning Dove Design logo" className="h-12 w-12 mx-auto mb-4 opacity-55" />
         <h2 className="font-heading text-3xl italic text-foreground mb-4">Mourning Dove Design</h2>
         <p className="font-body text-sm text-muted-foreground tracking-wide uppercase mb-6">
           Bespoke Floral Studio
