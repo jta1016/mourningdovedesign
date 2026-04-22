@@ -31,8 +31,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Mourning Dove Design — Bespoke Floral Studio" },
+      { name: "description", content: "Bespoke floral arrangements in Omaha, NE by Carley Jamrozy." },
       { name: "author", content: "Mourning Dove Design" },
       { property: "og:title", content: "Mourning Dove Design" },
       { property: "og:description", content: "Bespoke Floral Studio in Omaha, NE" },
