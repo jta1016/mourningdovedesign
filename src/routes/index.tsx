@@ -5,6 +5,7 @@ import arrangement3 from "@/assets/arrangement-3.png";
 import arrangement5 from "@/assets/arrangement-5.png";
 import arrangement6 from "@/assets/arrangement-6.png";
 import arrangement7 from "@/assets/arrangement-7.png";
+import logo from "@/assets/logo.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,6 +33,7 @@ function Index() {
           <div className="absolute inset-0 bg-foreground/30" />
         </div>
         <div className="relative z-10 text-center px-6 max-w-3xl">
+          <img src={logo} alt="Mourning Dove Design logo" className="h-16 w-16 mx-auto mb-6 invert opacity-90" />
           <p className="font-body text-sm tracking-[0.3em] uppercase text-background/80 mb-4">
             Bespoke Floral Studio
           </p>
