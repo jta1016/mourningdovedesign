@@ -21,9 +21,9 @@ export function Footer() {
             href="https://instagram.com/mourningdovedesign"
             target="_blank"
             rel="noopener noreferrer"
-            <Instagram size={16} />
             className="flex items-center gap-2 hover:text-foreground transition-colors"
           >
+            <Instagram size={16} />
             @mourningdovedesign
           </a>
         </div>
