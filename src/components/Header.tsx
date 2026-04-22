@@ -10,7 +10,7 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-sm border-b border-border/50">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 font-heading text-2xl tracking-wide text-foreground">
-          <img src={logo} alt="Mourning Dove Design logo" className="h-8 w-8 opacity-80" />
+          <img src={logo} alt="Mourning Dove Design logo" className="h-5 w-5 opacity-60" />
           Mourning Dove Design
         </Link>
         <nav className="hidden md:flex items-center gap-8">
