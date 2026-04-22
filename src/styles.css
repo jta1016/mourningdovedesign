@@ -147,5 +147,12 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+    background-image:
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-background) 88%, transparent), color-mix(in oklab, var(--color-background) 94%, transparent)),
+      url('/images/background2.png');
+    background-size: cover, 960px auto;
+    background-position: center top, center top;
+    background-repeat: no-repeat, repeat-y;
+    background-attachment: scroll, fixed;
   }
 }
