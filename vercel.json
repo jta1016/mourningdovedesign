@@ -3,6 +3,7 @@
   "installCommand": "",
   "outputDirectory": "florist",
   "rewrites": [
-    { "source": "/api/instagram-feed", "destination": "/api/instagram-feed" }
+    { "source": "/api/instagram-feed", "destination": "/api/instagram-feed" },
+    { "source": "/api/image-proxy", "destination": "/api/image-proxy" }
   ]
 }

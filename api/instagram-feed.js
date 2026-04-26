@@ -2,6 +2,11 @@
 // Deploy to Vercel and set endpoint="/api/instagram-feed" on the <instagram-gallery> element.
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
+
+function proxyUrl(rawUrl) {
+  if (!rawUrl) return "";
+  return `/api/image-proxy?url=${encodeURIComponent(rawUrl)}`;
+}
 const cache = new Map();
 
 export default async function handler(req, res) {
@@ -110,11 +115,11 @@ function formatMediaItem(node, parentNode) {
     caption,
     height: Number(node.dimensions?.height || parentNode.dimensions?.height || 1),
     id: String(node.id || parentNode.id || crypto.randomUUID()),
-    imageUrl: node.display_url || parentNode.display_url || "",
+    imageUrl: proxyUrl(node.display_url || parentNode.display_url || ""),
     permalink: shortcode ? `https://www.instagram.com/p/${shortcode}/` : "",
     postedAt: postedAt ? new Date(postedAt * 1000).toISOString() : null,
     shortcode,
-    thumbnailUrl: node.thumbnail_src || parentNode.thumbnail_src || node.display_url || "",
+    thumbnailUrl: proxyUrl(node.thumbnail_src || parentNode.thumbnail_src || node.display_url || ""),
     width: Number(node.dimensions?.width || parentNode.dimensions?.width || 1),
   };
 }
