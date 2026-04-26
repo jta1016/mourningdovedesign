@@ -1,5 +1,5 @@
 {
-  "buildCommand": "",
+  "buildCommand": "echo 'static site'",
   "installCommand": "",
   "outputDirectory": "florist",
   "rewrites": [
