@@ -404,10 +404,6 @@ class InstagramGallery extends HTMLElement {
 
     this.stateNode = this.shadowRoot.querySelector(".state");
     this.gridNode = this.shadowRoot.querySelector(".grid");
-    this.eyebrowLabelNode = this.shadowRoot.querySelector(".eyebrow-label");
-    this.headlineNode = this.shadowRoot.querySelector(".headline");
-    this.subheadNode = this.shadowRoot.querySelector(".subhead");
-    this.refreshButton = this.shadowRoot.querySelector(".refresh");
     this.lightboxNode = this.shadowRoot.querySelector(".lightbox");
     this.viewerImageNode = this.shadowRoot.querySelector(".viewer-image");
     this.viewerDateNode = this.shadowRoot.querySelector(".viewer-date");
@@ -431,7 +427,6 @@ class InstagramGallery extends HTMLElement {
 
   connectedCallback() {
     this.readConfig();
-    this.refreshButton.addEventListener("click", () => this.load({ silent: this.items.length > 0 }));
     this.gridNode.addEventListener("click", this.handleTileClick);
     this.previousButton.addEventListener("click", () => this.stepLightbox(-1));
     this.nextButton.addEventListener("click", () => this.stepLightbox(1));
