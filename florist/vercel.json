@@ -1,4 +1,6 @@
 {
+  "buildCommand": null,
+  "outputDirectory": ".",
   "rewrites": [
     { "source": "/api/instagram-feed", "destination": "/api/instagram-feed.js" }
   ]
