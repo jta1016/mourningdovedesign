@@ -94,10 +94,10 @@ function normalizeFeedItems(edges) {
     const node = edge?.node;
     if (!node) continue;
     if (node.__typename === "GraphSidecar" && node.edge_sidecar_to_children?.edges?.length) {
-      for (const child of node.edge_sidecar_to_children.edges) {
-        if (!child?.node || child.node.is_video) continue;
-        items.push(formatMediaItem(child.node, node));
-      }
+      const firstPhoto = node.edge_sidecar_to_children.edges.find(
+        (e) => e?.node && !e.node.is_video
+      );
+      if (firstPhoto) items.push(formatMediaItem(firstPhoto.node, node));
       continue;
     }
     if (node.is_video) continue;

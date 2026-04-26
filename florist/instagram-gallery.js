@@ -140,6 +140,12 @@ template.innerHTML = `
       display: grid;
       gap: var(--gallery-gap);
       grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--gallery-tile-min)), 1fr));
+      align-items: start;
+    }
+
+    .tile-wrap {
+      display: flex;
+      flex-direction: column;
     }
 
     .grid[data-hidden="true"] {
@@ -189,18 +195,17 @@ template.innerHTML = `
       width: 100%;
     }
 
-    .tile-date {
-      backdrop-filter: blur(12px);
-      background: rgba(255, 250, 244, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 999px;
-      bottom: 14px;
-      color: #2d261f;
-      font-size: 0.77rem;
-      left: 14px;
-      padding: 0.38rem 0.6rem;
-      position: absolute;
-      z-index: 2;
+    .tile-caption {
+      color: var(--gallery-muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin-top: 8px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      text-align: left;
+      padding: 0 2px;
     }
 
     .lightbox {
@@ -362,18 +367,6 @@ template.innerHTML = `
   </style>
 
   <section class="shell" part="shell">
-    <header class="meta" part="meta">
-      <div class="meta-copy">
-        <div class="eyebrow">
-          <span class="pulse" aria-hidden="true"></span>
-          <span class="eyebrow-label">Live gallery</span>
-        </div>
-        <h2 class="headline"></h2>
-        <p class="subhead"></p>
-      </div>
-      <button class="refresh" part="refresh" type="button">Refresh now</button>
-    </header>
-
     <div class="state" part="state" aria-live="polite"></div>
     <div class="grid" part="grid"></div>
 
@@ -600,25 +593,28 @@ class InstagramGallery extends HTMLElement {
         const safeThumb = escapeAttribute(item.thumbnailUrl || item.imageUrl);
         const aspectRatio = `${Math.max(item.width || 1, 1)} / ${Math.max(item.height || 1, 1)}`;
 
+        const safeCaption = escapeHtml(item.caption || "");
         return `
-          <button
-            class="tile"
-            part="tile"
-            type="button"
-            data-index="${index}"
-            style="aspect-ratio: ${aspectRatio};"
-            aria-label="Open image ${index + 1} of ${this.items.length}"
-          >
-            <img src="${safeThumb}" alt="${safeAlt}" loading="lazy" decoding="async" />
-            <span class="tile-date">${safeDate}</span>
-          </button>
+          <div class="tile-wrap">
+            <button
+              class="tile"
+              part="tile"
+              type="button"
+              data-index="${index}"
+              style="aspect-ratio: ${aspectRatio};"
+              aria-label="Open image ${index + 1} of ${this.items.length}"
+            >
+              <img src="${safeThumb}" alt="${safeAlt}" loading="lazy" decoding="async" />
+            </button>
+            ${safeCaption ? `<p class="tile-caption">${safeCaption}</p>` : ""}
+          </div>
         `;
       })
       .join("");
   }
 
   handleTileClick(event) {
-    const tile = event.target.closest(".tile");
+    const tile = event.target.closest(".tile[data-index]");
 
     if (!tile) {
       return;
