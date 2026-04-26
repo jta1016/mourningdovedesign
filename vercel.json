@@ -1,4 +1,5 @@
 {
+  "alias": ["mourningdovedesign.vercel.app"],
   "buildCommand": "echo 'static site'",
   "installCommand": "",
   "outputDirectory": "site",
