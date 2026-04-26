@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mourning Dove Design — Bespoke Floral Studio in Omaha</title>
+  <meta name="description" content="Bespoke floral arrangements by Carley Jamrozy. Intimate, elegant designs for weddings, events, and everyday beauty in Omaha, NE." />
+  <script src="instagram-gallery.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --radius: 0.625rem;
+      --background: oklch(0.97 0.006 240);
+      --foreground: oklch(0.30 0.025 250);
+      --card: oklch(0.94 0.01 235);
+      --secondary: oklch(0.90 0.015 240);
+      --muted-foreground: oklch(0.52 0.025 250);
+      --primary: oklch(0.55 0.04 250);
+      --accent: oklch(0.62 0.04 15);
+      --border: oklch(0.87 0.018 240);
+      --font-heading: 'Cormorant Garamond', 'Didot', 'Bodoni MT', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-body);
+      background-image:
+        linear-gradient(to bottom, color-mix(in oklab, var(--background) 60%, transparent), color-mix(in oklab, var(--background) 72%, transparent)),
+        url('assets/background2.png');
+      background-size: cover, cover;
+      background-position: center top, center top;
+      background-repeat: no-repeat, repeat-y;
+      background-attachment: scroll, fixed;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: color-mix(in oklab, var(--background) 90%, transparent);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+    }
+    .header-inner {
+      max-width: 72rem; margin: 0 auto; padding: 1rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo-link {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-family: var(--font-heading); font-size: 1.5rem;
+      letter-spacing: 0.05em; color: var(--foreground); text-decoration: none;
+    }
+    .logo-link img { height: 1.25rem; width: 1.25rem; opacity: 0.6; }
+    nav { display: flex; align-items: center; gap: 2rem; }
+    nav a {
+      font-family: var(--font-body); font-size: 0.8rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted-foreground); text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a.active { color: var(--foreground); }
+
+    .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; color: var(--foreground); }
+
+    .mobile-nav {
+      display: none; flex-direction: column; gap: 1rem;
+      padding: 1.5rem; border-top: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+      background: var(--background);
+    }
+    .mobile-nav a {
+      font-family: var(--font-body); font-size: 0.8rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted-foreground); text-decoration: none;
+    }
+    .mobile-nav.open { display: flex; }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .mobile-menu-btn { display: block; }
+    }
+
+    /* PAGE SECTIONS */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 0 1.5rem;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: color-mix(in oklab, var(--background) 68%, transparent);
+      backdrop-filter: blur(1px);
+    }
+    .hero-gradient {
+      position: absolute; top: 0; left: 0; right: 0; height: 10rem;
+      background: linear-gradient(to bottom, var(--background), color-mix(in oklab, var(--background) 60%, transparent), transparent);
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      text-align: center; max-width: 48rem;
+      padding: 7rem 0 9rem;
+    }
+    .hero-content img { height: 5rem; width: 5rem; margin: 0 auto 2rem; opacity: 0.65; display: block; }
+    .hero-eyebrow {
+      font-family: var(--font-body); font-size: 0.75rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--muted-foreground); margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: var(--font-heading); font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--foreground); line-height: 0.95; margin-bottom: 1.5rem; font-weight: 400;
+    }
+    .hero-title em { font-style: italic; }
+    .hero-body {
+      font-family: var(--font-body); font-size: 1rem;
+      color: var(--muted-foreground); max-width: 28rem; margin: 0 auto; line-height: 1.7;
+    }
+
+    /* INTRO */
+    .intro { padding: 6rem 1.5rem; }
+    .intro-inner { max-width: 40rem; margin: 0 auto; text-align: center; }
+    .section-eyebrow {
+      font-family: var(--font-body); font-size: 0.7rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--muted-foreground); margin-bottom: 1.5rem;
+    }
+    .section-heading {
+      font-family: var(--font-heading); font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-style: italic; color: var(--foreground); line-height: 1.4; margin-bottom: 1.5rem; font-weight: 400;
+    }
+    .section-body {
+      font-family: var(--font-body); color: var(--muted-foreground); line-height: 1.75;
+    }
+
+    /* GALLERY */
+    .gallery { padding: 0 1.5rem 6rem; }
+    .gallery-inner { max-width: 72rem; margin: 0 auto; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .gallery-item {
+      aspect-ratio: 4/5; overflow: hidden;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease; display: block;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    /* CTA */
+    .cta {
+      background: color-mix(in oklab, var(--secondary) 50%, transparent);
+      padding: 6rem 1.5rem;
+    }
+    .cta-inner { max-width: 40rem; margin: 0 auto; text-align: center; }
+    .cta-heading {
+      font-family: var(--font-heading); font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-style: italic; color: var(--foreground); margin-bottom: 1rem; font-weight: 400;
+    }
+    .cta-body { font-family: var(--font-body); color: var(--muted-foreground); margin-bottom: 2rem; line-height: 1.75; }
+    .btn-outline {
+      display: inline-block; font-family: var(--font-body); font-size: 0.8rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      border: 1px solid var(--foreground); color: var(--foreground);
+      padding: 0.75rem 2rem; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--foreground); color: var(--background); }
+
+    /* ABOUT PAGE */
+    .about-grid {
+      max-width: 64rem; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center; padding: 6rem 1.5rem;
+    }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-img { aspect-ratio: 3/4; overflow: hidden; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-text { }
+    .about-name {
+      font-family: var(--font-heading); font-size: clamp(2.5rem, 4vw, 3.25rem);
+      font-style: italic; color: var(--foreground); margin-bottom: 1.5rem; font-weight: 400; line-height: 1.2;
+    }
+    .about-body { font-family: var(--font-body); color: var(--muted-foreground); line-height: 1.75; }
+    .about-body p + p { margin-top: 1rem; }
+
+    /* CONTACT PAGE */
+    .contact-section { padding: 6rem 1.5rem; }
+    .contact-inner { max-width: 40rem; margin: 0 auto; text-align: center; }
+    .contact-heading {
+      font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 3.25rem);
+      font-style: italic; color: var(--foreground); margin-bottom: 2rem; font-weight: 400;
+    }
+    .contact-body { font-family: var(--font-body); color: var(--muted-foreground); line-height: 1.75; margin-bottom: 3rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-label {
+      font-family: var(--font-body); font-size: 0.7rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--muted-foreground); margin-bottom: 0.5rem;
+    }
+    .contact-value {
+      font-family: var(--font-heading); font-size: 1.25rem;
+      color: var(--foreground); text-decoration: none; transition: color 0.2s; font-weight: 400;
+    }
+    .contact-value:hover { color: var(--primary); }
+    .contact-sub {
+      font-family: var(--font-body); font-size: 0.85rem;
+      color: var(--muted-foreground); margin-top: 0.25rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
+      background: color-mix(in oklab, var(--secondary) 30%, transparent);
+    }
+    .footer-inner {
+      max-width: 72rem; margin: 0 auto; padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    .footer-logo { height: 1.5rem; width: 1.5rem; opacity: 0.4; margin: 0 auto 0.75rem; display: block; }
+    .footer-name {
+      font-family: var(--font-heading); font-size: 1.5rem;
+      font-style: italic; color: var(--foreground); margin-bottom: 0.75rem; font-weight: 400;
+    }
+    .footer-tagline {
+      font-family: var(--font-body); font-size: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted-foreground); margin-bottom: 1.5rem;
+    }
+    .footer-links-contact {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 1rem; font-size: 0.85rem; color: var(--muted-foreground); margin-bottom: 2rem;
+    }
+    .footer-links-contact a {
+      display: flex; align-items: center; gap: 0.5rem;
+      color: var(--muted-foreground); text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links-contact a:hover { color: var(--foreground); }
+    .footer-sep { display: none; }
+    @media (min-width: 480px) { .footer-sep { display: inline; } }
+    .footer-nav {
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .footer-nav a { color: var(--muted-foreground); text-decoration: none; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--foreground); }
+    .footer-copy {
+      margin-top: 2rem; font-size: 0.7rem;
+      color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    }
+
+    /* SVG icons inline */
+    .icon { display: inline-block; vertical-align: middle; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo-link" onclick="showPage('home'); return false;">
+      <img src="assets/dove-logo.svg" alt="Mourning Dove Design" />
+      Mourning Dove Design
+    </a>
+    <nav>
+      <a href="#" onclick="showPage('home'); return false;" id="nav-home" class="active">Home</a>
+      <a href="#" onclick="showPage('about'); return false;" id="nav-about">About</a>
+      <a href="#" onclick="showPage('contact'); return false;" id="nav-contact">Contact</a>
+    </nav>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <svg id="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#" onclick="showPage('home'); closeMobileMenu(); return false;">Home</a>
+    <a href="#" onclick="showPage('about'); closeMobileMenu(); return false;">About</a>
+    <a href="#" onclick="showPage('contact'); closeMobileMenu(); return false;">Contact</a>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <img src="assets/dove-logo.svg" alt="Mourning Dove Design logo" />
+      <p class="hero-eyebrow">Bespoke Floral Studio</p>
+      <h1 class="hero-title">Mourning Dove<br /><em>Design</em></h1>
+      <p class="hero-body">Intimate, elegant floral design crafted with intention for life's most meaningful moments.</p>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="intro">
+    <div class="intro-inner">
+      <p class="section-eyebrow">Omaha, Nebraska</p>
+      <h2 class="section-heading">Flowers arranged with care, designed to feel effortless and alive.</h2>
+      <p class="section-body">Each arrangement is a thoughtful composition — seasonal, textured, and entirely unique. Whether for a wedding, an intimate dinner, or a quiet moment at home, every stem is placed with purpose.</p>
+    </div>
+  </section>
+
+  <!-- Live Instagram Gallery -->
+  <section class="gallery">
+    <div class="gallery-inner">
+      <instagram-gallery
+        username="mourningdovedesign"
+        endpoint="/api/instagram-feed"
+        heading="Latest floral work"
+        subheading="Public uploads from @mourningdovedesign"
+        limit="24"
+        refresh-ms="600000"
+        style="--gallery-wash: linear-gradient(180deg, oklch(0.97 0.006 240), oklch(0.94 0.01 235)); --gallery-border: oklch(0.87 0.018 240 / 0.5); --gallery-text: oklch(0.30 0.025 250); --gallery-muted: oklch(0.52 0.025 250); --gallery-shadow: 0 24px 60px oklch(0.30 0.025 250 / 0.08);"
+      ></instagram-gallery>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-inner">
+      <h2 class="cta-heading">Let's create something beautiful</h2>
+      <p class="cta-body">By appointment only. Reach out to discuss your vision.</p>
+      <a href="mailto:mourningdovecj@gmail.com" class="btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <img src="assets/dove-logo.svg" class="footer-logo" alt="logo" />
+      <p class="footer-name">Mourning Dove Design</p>
+      <p class="footer-tagline">Bespoke Floral Studio</p>
+      <div class="footer-links-contact">
+        <a href="mailto:mourningdovecj@gmail.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          mourningdovecj@gmail.com
+        </a>
+        <span class="footer-sep">·</span>
+        <a href="https://instagram.com/mourningdovedesign" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @mourningdovedesign
+        </a>
+      </div>
+      <nav class="footer-nav">
+        <a href="#" onclick="showPage('home'); return false;">Home</a>
+        <a href="#" onclick="showPage('about'); return false;">About</a>
+        <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Mourning Dove Design. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ABOUT PAGE -->
+<div class="page" id="page-about">
+  <main style="padding-top: 6rem;">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="assets/arrangement-1.png" alt="Blush roses and ranunculus by Mourning Dove Design" />
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow">About the Studio</p>
+        <h1 class="about-name">Carley Jamrozy</h1>
+        <div class="about-body">
+          <p>Mourning Dove Design is a bespoke floral studio based in Omaha, Nebraska, founded on a love for the wild, the romantic, and the beautifully imperfect.</p>
+          <p>Every arrangement is designed to feel organic and alive — drawing from seasonal blooms, unexpected textures, and a palette that honors the natural world. Whether it's a lush wedding installation or a simple bouquet for your table, each piece is made with quiet intention.</p>
+          <p>The studio operates by appointment from our space at 1724 S 13th St, Omaha, NE 68108. We believe flowers should tell a story — yours.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta">
+      <div class="cta-inner">
+        <h2 class="cta-heading">The Approach</h2>
+        <p class="cta-body">Seasonal. Textural. Intentional. Each design begins with what's beautiful right now — garden roses in summer, dahlias in autumn, hellebores in winter. No two arrangements are ever the same, and that's exactly the point.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <img src="assets/dove-logo.svg" class="footer-logo" alt="logo" />
+      <p class="footer-name">Mourning Dove Design</p>
+      <p class="footer-tagline">Bespoke Floral Studio</p>
+      <div class="footer-links-contact">
+        <a href="mailto:mourningdovecj@gmail.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          mourningdovecj@gmail.com
+        </a>
+        <span class="footer-sep">·</span>
+        <a href="https://instagram.com/mourningdovedesign" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @mourningdovedesign
+        </a>
+      </div>
+      <nav class="footer-nav">
+        <a href="#" onclick="showPage('home'); return false;">Home</a>
+        <a href="#" onclick="showPage('about'); return false;">About</a>
+        <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Mourning Dove Design. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <main style="padding-top: 6rem;">
+    <section class="contact-section">
+      <div class="contact-inner">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h1 class="contact-heading">Let's work together</h1>
+        <p class="contact-body">Whether you're planning a wedding, hosting an intimate gathering, or simply want to bring beauty into your everyday — I'd love to hear from you.</p>
+
+        <div class="contact-items">
+          <div>
+            <p class="contact-label">Email</p>
+            <a href="mailto:mourningdovecj@gmail.com" class="contact-value">mourningdovecj@gmail.com</a>
+          </div>
+          <div>
+            <p class="contact-label">Instagram</p>
+            <a href="https://instagram.com/mourningdovedesign" target="_blank" rel="noopener noreferrer" class="contact-value">@mourningdovedesign</a>
+          </div>
+          <div>
+            <p class="contact-label">Studio</p>
+            <p class="contact-value" style="cursor: default;">1724 S 13th St<br />Omaha, NE 68108</p>
+            <p class="contact-sub">By appointment only</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <img src="assets/dove-logo.svg" class="footer-logo" alt="logo" />
+      <p class="footer-name">Mourning Dove Design</p>
+      <p class="footer-tagline">Bespoke Floral Studio</p>
+      <div class="footer-links-contact">
+        <a href="mailto:mourningdovecj@gmail.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          mourningdovecj@gmail.com
+        </a>
+        <span class="footer-sep">·</span>
+        <a href="https://instagram.com/mourningdovedesign" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @mourningdovedesign
+        </a>
+      </div>
+      <nav class="footer-nav">
+        <a href="#" onclick="showPage('home'); return false;">Home</a>
+        <a href="#" onclick="showPage('about'); return false;">About</a>
+        <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Mourning Dove Design. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.querySelectorAll('nav a[id^="nav-"]').forEach(a => a.classList.remove('active'));
+    const navLink = document.getElementById('nav-' + name);
+    if (navLink) navLink.classList.add('active');
+    window.scrollTo(0, 0);
+    localStorage.setItem('mdd-page', name);
+  }
+
+  function toggleMobileMenu() {
+    const nav = document.getElementById('mobile-nav');
+    const open = nav.classList.toggle('open');
+    document.getElementById('icon-menu').style.display = open ? 'none' : '';
+    document.getElementById('icon-close').style.display = open ? '' : 'none';
+  }
+
+  function closeMobileMenu() {
+    document.getElementById('mobile-nav').classList.remove('open');
+    document.getElementById('icon-menu').style.display = '';
+    document.getElementById('icon-close').style.display = 'none';
+  }
+
+  // Restore last visited page
+  const saved = localStorage.getItem('mdd-page');
+  if (saved) showPage(saved);
+</script>
+</body>
+</html>

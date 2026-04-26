@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mourning Dove Design Gallery</title>
+    <script type="module" src="/instagram-gallery.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --page-bg:
+          radial-gradient(circle at 12% 18%, rgba(192, 154, 111, 0.28), transparent 32%),
+          radial-gradient(circle at 88% 4%, rgba(127, 161, 115, 0.2), transparent 28%),
+          radial-gradient(circle at 82% 78%, rgba(154, 118, 92, 0.14), transparent 30%),
+          linear-gradient(180deg, #f8f2ea 0%, #f3ede5 38%, #efe7dc 100%);
+        --ink: #1f1a17;
+        --muted: #6b6357;
+        --panel: rgba(255, 253, 250, 0.74);
+        --panel-border: rgba(53, 45, 37, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--page-bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+        margin: 0;
+        min-height: 100vh;
+      }
+
+      main {
+        margin: 0 auto;
+        max-width: 1280px;
+        padding: 28px 20px 52px;
+      }
+
+      .hero {
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 34px;
+        box-shadow: 0 30px 60px rgba(51, 41, 29, 0.08);
+        margin-bottom: 22px;
+        overflow: clip;
+        padding: clamp(24px, 5vw, 56px);
+        position: relative;
+      }
+
+      .hero::after {
+        background:
+          radial-gradient(circle at right top, rgba(110, 145, 88, 0.18), transparent 24%),
+          radial-gradient(circle at 18% 12%, rgba(185, 151, 112, 0.26), transparent 28%);
+        content: "";
+        inset: 0;
+        pointer-events: none;
+        position: absolute;
+      }
+
+      .kicker {
+        color: #70593f;
+        font-size: 0.82rem;
+        letter-spacing: 0.12em;
+        margin: 0 0 0.9rem;
+        position: relative;
+        text-transform: uppercase;
+        z-index: 1;
+      }
+
+      h1 {
+        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+        font-size: clamp(2.9rem, 8vw, 6.2rem);
+        font-weight: 600;
+        letter-spacing: -0.05em;
+        line-height: 0.92;
+        margin: 0;
+        max-width: 11ch;
+        position: relative;
+        z-index: 1;
+      }
+
+      .intro {
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        line-height: 1.7;
+        margin: 1.2rem 0 0;
+        max-width: 42rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      instagram-gallery {
+        --gallery-tile-min: 230px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <p class="kicker">Live studio feed</p>
+        <h1>Mourning Dove Design</h1>
+        <p class="intro">
+          A clean, tiled viewer for the account's latest public uploads, refreshed automatically and
+          stripped of Instagram chrome.
+        </p>
+      </section>
+
+      <instagram-gallery
+        username="mourningdovedesign"
+        heading="Latest floral work"
+        subheading="Public uploads from @mourningdovedesign"
+        limit="24"
+        refresh-ms="600000"
+      ></instagram-gallery>
+    </main>
+  </body>
+</html>
