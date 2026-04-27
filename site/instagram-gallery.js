@@ -320,6 +320,21 @@ template.innerHTML = `
       }
     }
 
+    @media (max-width: 540px) {
+      .grid {
+        grid-auto-flow: column;
+        grid-auto-columns: 72vw;
+        grid-template-columns: unset;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+      }
+      .grid::-webkit-scrollbar { display: none; }
+      .tile { scroll-snap-align: start; aspect-ratio: 4/5; }
+    }
+
     @media (max-width: 860px) {
       .meta {
         align-items: start;

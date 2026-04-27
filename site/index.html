@@ -165,7 +165,12 @@
 
     /* CTA */
     .cta {
-      background: color-mix(in oklab, var(--secondary) 50%, transparent);
+      background: linear-gradient(to bottom,
+        transparent,
+        color-mix(in oklab, var(--secondary) 55%, transparent) 20%,
+        color-mix(in oklab, var(--secondary) 55%, transparent) 80%,
+        transparent
+      );
       padding: 6rem 1.5rem;
     }
     .cta-inner { max-width: 40rem; margin: 0 auto; text-align: center; }
@@ -226,8 +231,11 @@
 
     /* FOOTER */
     footer {
-      border-top: 1px solid color-mix(in oklab, var(--border) 50%, transparent);
-      background: color-mix(in oklab, var(--secondary) 30%, transparent);
+      background: linear-gradient(to bottom,
+        transparent,
+        color-mix(in oklab, var(--secondary) 40%, transparent) 25%,
+        color-mix(in oklab, var(--secondary) 40%, transparent)
+      );
     }
     .footer-inner {
       max-width: 72rem; margin: 0 auto; padding: 4rem 1.5rem;
