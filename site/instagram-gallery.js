@@ -139,7 +139,7 @@ template.innerHTML = `
     .grid {
       display: grid;
       gap: var(--gallery-gap);
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--gallery-tile-min)), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--gallery-tile-min)), 1fr));
     }
 
     .grid[data-hidden="true"] {
@@ -148,7 +148,6 @@ template.innerHTML = `
 
     .tile {
       appearance: none;
-      aspect-ratio: 1 / 1;
       background: #e8ddd0;
       border: 0;
       border-radius: var(--gallery-radius);
@@ -190,6 +189,19 @@ template.innerHTML = `
       width: 100%;
     }
 
+    .tile-date {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 250, 244, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      bottom: 14px;
+      color: #2d261f;
+      font-size: 0.77rem;
+      left: 14px;
+      padding: 0.38rem 0.6rem;
+      position: absolute;
+      z-index: 2;
+    }
 
     .lightbox {
       inset: 0;
@@ -212,28 +224,22 @@ template.innerHTML = `
 
     .frame {
       align-items: center;
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       height: 100%;
-      justify-content: center;
       padding: 26px;
       position: relative;
       width: 100%;
     }
 
     .viewer {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      display: grid;
+      gap: 0.95rem;
       margin: 0 auto;
-      max-width: min(92vw, 860px);
+      max-width: min(92vw, 1320px);
       position: relative;
       width: 100%;
       z-index: 1;
-    }
-
-    .viewer-image-link {
-      cursor: zoom-in;
-      display: block;
     }
 
     .viewer-image {
@@ -241,19 +247,42 @@ template.innerHTML = `
       border-radius: 24px;
       box-shadow: 0 40px 70px rgba(0, 0, 0, 0.35);
       display: block;
-      max-height: 72vh;
+      max-height: 78vh;
       max-width: 100%;
       object-fit: contain;
       width: auto;
     }
 
-    .viewer-caption {
+    .viewer-meta {
+      align-items: end;
       color: #f5efe9;
-      font-size: 0.9rem;
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+    }
+
+    .viewer-copy {
+      max-width: 48rem;
+      min-width: 0;
+    }
+
+    .viewer-date {
+      color: rgba(245, 239, 233, 0.74);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      margin: 0 0 0.4rem;
+      text-transform: uppercase;
+    }
+
+    .viewer-caption {
       line-height: 1.55;
-      margin: 0.9rem 0 0;
-      text-align: left;
-      width: 100%;
+      margin: 0;
+    }
+
+    .viewer-count {
+      color: rgba(245, 239, 233, 0.8);
+      font-size: 0.95rem;
+      white-space: nowrap;
     }
 
     .nav,
@@ -264,23 +293,19 @@ template.innerHTML = `
       border-radius: 999px;
       color: #fffaf4;
       cursor: pointer;
-      font-size: 1.2rem;
-      line-height: 1;
-      padding: 0.7rem 0.9rem;
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 2;
+      padding: 0.8rem 1rem;
+      position: relative;
+      z-index: 1;
     }
 
-    .prev { left: 26px; }
-    .next { right: 26px; }
+    .nav {
+      min-width: 84px;
+    }
 
     .close {
       position: absolute;
       right: 26px;
       top: 26px;
-      transform: none;
     }
 
     @keyframes pulse {
@@ -306,6 +331,9 @@ template.innerHTML = `
       }
 
       .frame {
+        gap: 12px;
+        grid-template-columns: 1fr;
+        justify-items: center;
         padding: 18px;
       }
 
@@ -313,8 +341,18 @@ template.innerHTML = `
         max-width: 100%;
       }
 
-      .prev { left: 10px; }
-      .next { right: 10px; }
+      .viewer-image {
+        max-height: 72vh;
+      }
+
+      .viewer-meta {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .nav {
+        width: 100%;
+      }
 
       .close {
         right: 18px;
@@ -324,21 +362,37 @@ template.innerHTML = `
   </style>
 
   <section class="shell" part="shell">
+    <header class="meta" part="meta">
+      <div class="meta-copy">
+        <div class="eyebrow">
+          <span class="pulse" aria-hidden="true"></span>
+          <span class="eyebrow-label">Live gallery</span>
+        </div>
+        <h2 class="headline"></h2>
+        <p class="subhead"></p>
+      </div>
+      <button class="refresh" part="refresh" type="button">Refresh now</button>
+    </header>
+
     <div class="state" part="state" aria-live="polite"></div>
     <div class="grid" part="grid"></div>
 
     <div class="lightbox" part="lightbox" hidden aria-hidden="true">
       <button class="backdrop" type="button" aria-label="Close full-size image"></button>
       <div class="frame">
+        <button class="nav prev" type="button" aria-label="Show previous image">Prev</button>
         <figure class="viewer">
-          <a class="viewer-image-link" target="_blank" rel="noopener noreferrer">
-            <img class="viewer-image" alt="" />
-          </a>
-          <figcaption class="viewer-caption"></figcaption>
+          <img class="viewer-image" alt="" />
+          <figcaption class="viewer-meta">
+            <div class="viewer-copy">
+              <p class="viewer-date"></p>
+              <p class="viewer-caption"></p>
+            </div>
+            <div class="viewer-count"></div>
+          </figcaption>
         </figure>
-        <button class="nav prev" type="button" aria-label="Show previous image">&#8592;</button>
-        <button class="nav next" type="button" aria-label="Show next image">&#8594;</button>
-        <button class="close" type="button" aria-label="Close full-size image">&#x2715;</button>
+        <button class="nav next" type="button" aria-label="Show next image">Next</button>
+        <button class="close" type="button" aria-label="Close full-size image">Close</button>
       </div>
     </div>
   </section>
@@ -357,10 +411,15 @@ class InstagramGallery extends HTMLElement {
 
     this.stateNode = this.shadowRoot.querySelector(".state");
     this.gridNode = this.shadowRoot.querySelector(".grid");
+    this.eyebrowLabelNode = this.shadowRoot.querySelector(".eyebrow-label");
+    this.headlineNode = this.shadowRoot.querySelector(".headline");
+    this.subheadNode = this.shadowRoot.querySelector(".subhead");
+    this.refreshButton = this.shadowRoot.querySelector(".refresh");
     this.lightboxNode = this.shadowRoot.querySelector(".lightbox");
-    this.viewerLinkNode = this.shadowRoot.querySelector(".viewer-image-link");
     this.viewerImageNode = this.shadowRoot.querySelector(".viewer-image");
+    this.viewerDateNode = this.shadowRoot.querySelector(".viewer-date");
     this.viewerCaptionNode = this.shadowRoot.querySelector(".viewer-caption");
+    this.viewerCountNode = this.shadowRoot.querySelector(".viewer-count");
     this.previousButton = this.shadowRoot.querySelector(".prev");
     this.nextButton = this.shadowRoot.querySelector(".next");
     this.closeButton = this.shadowRoot.querySelector(".close");
@@ -379,6 +438,7 @@ class InstagramGallery extends HTMLElement {
 
   connectedCallback() {
     this.readConfig();
+    this.refreshButton.addEventListener("click", () => this.load({ silent: this.items.length > 0 }));
     this.gridNode.addEventListener("click", this.handleTileClick);
     this.previousButton.addEventListener("click", () => this.stepLightbox(-1));
     this.nextButton.addEventListener("click", () => this.stepLightbox(1));
@@ -509,7 +569,21 @@ class InstagramGallery extends HTMLElement {
     }
   }
 
-  renderMeta() {}
+  renderMeta(payload = null) {
+    const profile = payload?.profile || this.profile;
+    const followerCount = profile?.followerCount
+      ? `${new Intl.NumberFormat().format(profile.followerCount)} followers`
+      : "";
+    const postCount = this.items.length ? `${this.items.length} images loaded` : "";
+    const generatedSubhead =
+      this.subheading ||
+      [followerCount, postCount].filter(Boolean).join(" · ") ||
+      `Public uploads from @${this.username}`;
+
+    this.eyebrowLabelNode.textContent = "Live gallery";
+    this.headlineNode.textContent = this.heading || profile?.fullName || "Latest work";
+    this.subheadNode.textContent = generatedSubhead;
+  }
 
   renderGrid() {
     if (!this.items.length) {
@@ -522,7 +596,9 @@ class InstagramGallery extends HTMLElement {
     this.gridNode.innerHTML = this.items
       .map((item, index) => {
         const safeAlt = escapeHtml(item.alt || item.caption || `Gallery image ${index + 1}`);
+        const safeDate = escapeHtml(formatShortDate(item.postedAt));
         const safeThumb = escapeAttribute(item.thumbnailUrl || item.imageUrl);
+        const aspectRatio = `${Math.max(item.width || 1, 1)} / ${Math.max(item.height || 1, 1)}`;
 
         return `
           <button
@@ -530,9 +606,11 @@ class InstagramGallery extends HTMLElement {
             part="tile"
             type="button"
             data-index="${index}"
+            style="aspect-ratio: ${aspectRatio};"
             aria-label="Open image ${index + 1} of ${this.items.length}"
           >
             <img src="${safeThumb}" alt="${safeAlt}" loading="lazy" decoding="async" />
+            <span class="tile-date">${safeDate}</span>
           </button>
         `;
       })
@@ -540,7 +618,7 @@ class InstagramGallery extends HTMLElement {
   }
 
   handleTileClick(event) {
-    const tile = event.target.closest(".tile[data-index]");
+    const tile = event.target.closest(".tile");
 
     if (!tile) {
       return;
@@ -595,8 +673,9 @@ class InstagramGallery extends HTMLElement {
 
     this.viewerImageNode.src = item.imageUrl;
     this.viewerImageNode.alt = item.alt || item.caption || "Full-size gallery image";
-    this.viewerLinkNode.href = item.permalink || "#";
-    this.viewerCaptionNode.textContent = item.caption || "";
+    this.viewerDateNode.textContent = formatLongDate(item.postedAt);
+    this.viewerCaptionNode.textContent = item.caption || " ";
+    this.viewerCountNode.textContent = `${this.lightboxIndex + 1} / ${this.items.length}`;
 
     this.preloadNeighbor(this.lightboxIndex - 1);
     this.preloadNeighbor(this.lightboxIndex + 1);
