@@ -41,10 +41,18 @@
       z-index: -1;
       background-image:
         linear-gradient(to bottom, color-mix(in oklab, var(--background) 25%, transparent), color-mix(in oklab, var(--background) 35%, transparent)),
-        url('assets/background_final_rotated.png');
+        url('assets/background_final.png');
       background-size: cover, cover;
-      background-position: center top, center top;
+      background-position: center center, center center;
       background-repeat: no-repeat, no-repeat;
+    }
+    @media (max-width: 768px) {
+      body::before {
+        background-image:
+          linear-gradient(to bottom, color-mix(in oklab, var(--background) 25%, transparent), color-mix(in oklab, var(--background) 35%, transparent)),
+          url('assets/background_final_rotated.png');
+        background-position: center top, center top;
+      }
     }
 
     /* NAV */
