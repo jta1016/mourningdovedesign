@@ -139,13 +139,7 @@ template.innerHTML = `
     .grid {
       display: grid;
       gap: var(--gallery-gap);
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--gallery-tile-min)), 1fr));
-      align-items: start;
-    }
-
-    .tile-wrap {
-      display: flex;
-      flex-direction: column;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--gallery-tile-min)), 1fr));
     }
 
     .grid[data-hidden="true"] {
@@ -154,6 +148,7 @@ template.innerHTML = `
 
     .tile {
       appearance: none;
+      aspect-ratio: 1 / 1;
       background: #e8ddd0;
       border: 0;
       border-radius: var(--gallery-radius);
@@ -195,18 +190,6 @@ template.innerHTML = `
       width: 100%;
     }
 
-    .tile-caption {
-      color: var(--gallery-muted);
-      font-size: 0.82rem;
-      line-height: 1.45;
-      margin-top: 8px;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      text-align: left;
-      padding: 0 2px;
-    }
 
     .lightbox {
       inset: 0;
@@ -570,25 +553,18 @@ class InstagramGallery extends HTMLElement {
     this.gridNode.innerHTML = this.items
       .map((item, index) => {
         const safeAlt = escapeHtml(item.alt || item.caption || `Gallery image ${index + 1}`);
-        const safeDate = escapeHtml(formatShortDate(item.postedAt));
         const safeThumb = escapeAttribute(item.thumbnailUrl || item.imageUrl);
-        const aspectRatio = `${Math.max(item.width || 1, 1)} / ${Math.max(item.height || 1, 1)}`;
 
-        const safeCaption = escapeHtml(item.caption || "");
         return `
-          <div class="tile-wrap">
-            <button
-              class="tile"
-              part="tile"
-              type="button"
-              data-index="${index}"
-              style="aspect-ratio: ${aspectRatio};"
-              aria-label="Open image ${index + 1} of ${this.items.length}"
-            >
-              <img src="${safeThumb}" alt="${safeAlt}" loading="lazy" decoding="async" />
-            </button>
-            ${safeCaption ? `<p class="tile-caption">${safeCaption}</p>` : ""}
-          </div>
+          <button
+            class="tile"
+            part="tile"
+            type="button"
+            data-index="${index}"
+            aria-label="Open image ${index + 1} of ${this.items.length}"
+          >
+            <img src="${safeThumb}" alt="${safeAlt}" loading="lazy" decoding="async" />
+          </button>
         `;
       })
       .join("");
