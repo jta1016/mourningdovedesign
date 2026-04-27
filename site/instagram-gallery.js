@@ -212,22 +212,28 @@ template.innerHTML = `
 
     .frame {
       align-items: center;
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      display: flex;
       height: 100%;
+      justify-content: center;
       padding: 26px;
       position: relative;
       width: 100%;
     }
 
     .viewer {
-      display: grid;
-      gap: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       margin: 0 auto;
-      max-width: min(92vw, 1320px);
+      max-width: min(92vw, 860px);
       position: relative;
       width: 100%;
       z-index: 1;
+    }
+
+    .viewer-image-link {
+      cursor: zoom-in;
+      display: block;
     }
 
     .viewer-image {
@@ -235,42 +241,19 @@ template.innerHTML = `
       border-radius: 24px;
       box-shadow: 0 40px 70px rgba(0, 0, 0, 0.35);
       display: block;
-      max-height: 78vh;
+      max-height: 72vh;
       max-width: 100%;
       object-fit: contain;
       width: auto;
     }
 
-    .viewer-meta {
-      align-items: end;
-      color: #f5efe9;
-      display: flex;
-      gap: 16px;
-      justify-content: space-between;
-    }
-
-    .viewer-copy {
-      max-width: 48rem;
-      min-width: 0;
-    }
-
-    .viewer-date {
-      color: rgba(245, 239, 233, 0.74);
-      font-size: 0.82rem;
-      letter-spacing: 0.05em;
-      margin: 0 0 0.4rem;
-      text-transform: uppercase;
-    }
-
     .viewer-caption {
+      color: #f5efe9;
+      font-size: 0.9rem;
       line-height: 1.55;
-      margin: 0;
-    }
-
-    .viewer-count {
-      color: rgba(245, 239, 233, 0.8);
-      font-size: 0.95rem;
-      white-space: nowrap;
+      margin: 0.9rem 0 0;
+      text-align: left;
+      width: 100%;
     }
 
     .nav,
@@ -281,19 +264,23 @@ template.innerHTML = `
       border-radius: 999px;
       color: #fffaf4;
       cursor: pointer;
-      padding: 0.8rem 1rem;
-      position: relative;
-      z-index: 1;
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 0.7rem 0.9rem;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
     }
 
-    .nav {
-      min-width: 84px;
-    }
+    .prev { left: 26px; }
+    .next { right: 26px; }
 
     .close {
       position: absolute;
       right: 26px;
       top: 26px;
+      transform: none;
     }
 
     @keyframes pulse {
@@ -319,9 +306,6 @@ template.innerHTML = `
       }
 
       .frame {
-        gap: 12px;
-        grid-template-columns: 1fr;
-        justify-items: center;
         padding: 18px;
       }
 
@@ -329,18 +313,8 @@ template.innerHTML = `
         max-width: 100%;
       }
 
-      .viewer-image {
-        max-height: 72vh;
-      }
-
-      .viewer-meta {
-        align-items: start;
-        flex-direction: column;
-      }
-
-      .nav {
-        width: 100%;
-      }
+      .prev { left: 10px; }
+      .next { right: 10px; }
 
       .close {
         right: 18px;
@@ -356,19 +330,15 @@ template.innerHTML = `
     <div class="lightbox" part="lightbox" hidden aria-hidden="true">
       <button class="backdrop" type="button" aria-label="Close full-size image"></button>
       <div class="frame">
-        <button class="nav prev" type="button" aria-label="Show previous image">Prev</button>
         <figure class="viewer">
-          <img class="viewer-image" alt="" />
-          <figcaption class="viewer-meta">
-            <div class="viewer-copy">
-              <p class="viewer-date"></p>
-              <p class="viewer-caption"></p>
-            </div>
-            <div class="viewer-count"></div>
-          </figcaption>
+          <a class="viewer-image-link" target="_blank" rel="noopener noreferrer">
+            <img class="viewer-image" alt="" />
+          </a>
+          <figcaption class="viewer-caption"></figcaption>
         </figure>
-        <button class="nav next" type="button" aria-label="Show next image">Next</button>
-        <button class="close" type="button" aria-label="Close full-size image">Close</button>
+        <button class="nav prev" type="button" aria-label="Show previous image">&#8592;</button>
+        <button class="nav next" type="button" aria-label="Show next image">&#8594;</button>
+        <button class="close" type="button" aria-label="Close full-size image">&#x2715;</button>
       </div>
     </div>
   </section>
@@ -388,10 +358,9 @@ class InstagramGallery extends HTMLElement {
     this.stateNode = this.shadowRoot.querySelector(".state");
     this.gridNode = this.shadowRoot.querySelector(".grid");
     this.lightboxNode = this.shadowRoot.querySelector(".lightbox");
+    this.viewerLinkNode = this.shadowRoot.querySelector(".viewer-image-link");
     this.viewerImageNode = this.shadowRoot.querySelector(".viewer-image");
-    this.viewerDateNode = this.shadowRoot.querySelector(".viewer-date");
     this.viewerCaptionNode = this.shadowRoot.querySelector(".viewer-caption");
-    this.viewerCountNode = this.shadowRoot.querySelector(".viewer-count");
     this.previousButton = this.shadowRoot.querySelector(".prev");
     this.nextButton = this.shadowRoot.querySelector(".next");
     this.closeButton = this.shadowRoot.querySelector(".close");
@@ -626,9 +595,8 @@ class InstagramGallery extends HTMLElement {
 
     this.viewerImageNode.src = item.imageUrl;
     this.viewerImageNode.alt = item.alt || item.caption || "Full-size gallery image";
-    this.viewerDateNode.textContent = formatLongDate(item.postedAt);
-    this.viewerCaptionNode.textContent = item.caption || " ";
-    this.viewerCountNode.textContent = `${this.lightboxIndex + 1} / ${this.items.length}`;
+    this.viewerLinkNode.href = item.permalink || "#";
+    this.viewerCaptionNode.textContent = item.caption || "";
 
     this.preloadNeighbor(this.lightboxIndex - 1);
     this.preloadNeighbor(this.lightboxIndex + 1);
