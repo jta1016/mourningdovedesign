@@ -298,16 +298,39 @@ template.innerHTML = `
     @media (max-width: 540px) {
       .grid {
         grid-auto-flow: column;
-        grid-auto-columns: 72vw;
+        grid-auto-columns: 64vw;
         grid-template-columns: unset;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
-        padding-bottom: 0.5rem;
-        scrollbar-width: none;
+        padding-bottom: 0.75rem;
+        scrollbar-width: thin;
+        scrollbar-color: oklch(0.52 0.025 250 / 0.25) transparent;
       }
-      .grid::-webkit-scrollbar { display: none; }
+      .grid::-webkit-scrollbar { height: 3px; }
+      .grid::-webkit-scrollbar-thumb { background: oklch(0.52 0.025 250 / 0.25); border-radius: 999px; }
+      .grid::-webkit-scrollbar-track { background: transparent; }
       .tile { scroll-snap-align: start; aspect-ratio: 4/5; }
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        padding: 0.5rem 0 0.25rem;
+      }
+      .dot {
+        width: 6px; height: 6px;
+        border-radius: 999px;
+        background: oklch(0.52 0.025 250 / 0.25);
+        transition: background 0.2s, transform 0.2s;
+        flex-shrink: 0;
+      }
+      .dot.active {
+        background: oklch(0.30 0.025 250 / 0.7);
+        transform: scale(1.3);
+      }
+    }
+    @media (min-width: 541px) {
+      .dots { display: none; }
     }
 
     @media (max-width: 860px) {
@@ -341,6 +364,7 @@ template.innerHTML = `
   <section class="shell" part="shell">
     <div class="state" part="state" aria-live="polite"></div>
     <div class="grid" part="grid"></div>
+    <div class="dots" part="dots" aria-hidden="true"></div>
 
     <div class="lightbox" part="lightbox" hidden aria-hidden="true">
       <button class="backdrop" type="button" aria-label="Close full-size image"></button>
@@ -372,6 +396,7 @@ class InstagramGallery extends HTMLElement {
 
     this.stateNode = this.shadowRoot.querySelector(".state");
     this.gridNode = this.shadowRoot.querySelector(".grid");
+    this.dotsNode = this.shadowRoot.querySelector(".dots");
     this.lightboxNode = this.shadowRoot.querySelector(".lightbox");
     this.viewerLinkNode = this.shadowRoot.querySelector(".viewer-image-link");
     this.viewerImageNode = this.shadowRoot.querySelector(".viewer-image");
@@ -552,6 +577,25 @@ class InstagramGallery extends HTMLElement {
         `;
       })
       .join("");
+
+    this.renderDots();
+  }
+
+  renderDots() {
+    const count = this.items.length;
+    this.dotsNode.innerHTML = Array.from({ length: count }, (_, i) =>
+      `<span class="dot${i === 0 ? " active" : ""}"></span>`
+    ).join("");
+
+    this.gridNode.removeEventListener("scroll", this._onGridScroll);
+    this._onGridScroll = () => {
+      const tileWidth = this.gridNode.scrollWidth / count;
+      const active = Math.round(this.gridNode.scrollLeft / tileWidth);
+      this.dotsNode.querySelectorAll(".dot").forEach((d, i) =>
+        d.classList.toggle("active", i === active)
+      );
+    };
+    this.gridNode.addEventListener("scroll", this._onGridScroll, { passive: true });
   }
 
   handleTileClick(event) {
