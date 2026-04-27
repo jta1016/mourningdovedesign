@@ -188,7 +188,12 @@
     @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
     .about-img { aspect-ratio: 3/4; overflow: hidden; }
     .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .about-text { }
+    .about-text {
+      background: color-mix(in oklab, var(--background) 55%, transparent);
+      backdrop-filter: blur(8px);
+      border-radius: 1rem;
+      padding: 2rem;
+    }
     .about-name {
       font-family: var(--font-heading); font-size: clamp(2.5rem, 4vw, 3.25rem);
       font-style: italic; color: var(--foreground); margin-bottom: 1.5rem; font-weight: 400; line-height: 1.2;
