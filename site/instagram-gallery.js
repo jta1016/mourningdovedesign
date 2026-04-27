@@ -557,21 +557,7 @@ class InstagramGallery extends HTMLElement {
     }
   }
 
-  renderMeta(payload = null) {
-    const profile = payload?.profile || this.profile;
-    const followerCount = profile?.followerCount
-      ? `${new Intl.NumberFormat().format(profile.followerCount)} followers`
-      : "";
-    const postCount = this.items.length ? `${this.items.length} images loaded` : "";
-    const generatedSubhead =
-      this.subheading ||
-      [followerCount, postCount].filter(Boolean).join(" · ") ||
-      `Public uploads from @${this.username}`;
-
-    this.eyebrowLabelNode.textContent = "Live gallery";
-    this.headlineNode.textContent = this.heading || profile?.fullName || "Latest work";
-    this.subheadNode.textContent = generatedSubhead;
-  }
+  renderMeta() {}
 
   renderGrid() {
     if (!this.items.length) {
