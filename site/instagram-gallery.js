@@ -463,7 +463,7 @@ class InstagramGallery extends HTMLElement {
     this.subheading = this.getAttribute("subheading") || "";
     this.username = (this.getAttribute("username") || "").replace(/^@/, "");
     this.limit = clampNumber(this.getAttribute("limit"), 1, 60, 24);
-    this.refreshMs = clampNumber(this.getAttribute("refresh-ms"), 60_000, 86_400_000, 600_000);
+    this.refreshMs = clampNumber(this.getAttribute("refresh-ms"), 60_000, 86_400_000, 1_800_000);
   }
 
   startAutoRefresh() {

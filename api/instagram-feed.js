@@ -1,7 +1,8 @@
 // Vercel serverless function — mirrors the logic in server.mjs
 // Deploy to Vercel and set endpoint="/api/instagram-feed" on the <instagram-gallery> element.
 
-const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_TTL_MS = 30 * 60 * 1000;
+const STALE_IF_ERROR_MS = 24 * 60 * 60 * 1000;
 
 function proxyUrl(rawUrl) {
   if (!rawUrl) return "";
@@ -25,7 +26,7 @@ export default async function handler(req, res) {
 
   try {
     const payload = await getInstagramFeed(username, limit);
-    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=1800");
+    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=1800, stale-while-revalidate=86400");
     res.status(200).json(payload);
   } catch (err) {
     res.status(502).json({
@@ -39,8 +40,10 @@ async function getInstagramFeed(username, limit) {
   const cacheKey = `${username}:${limit}`;
   const cached = cache.get(cacheKey);
   const now = Date.now();
+  const hasFreshCache = cached && cached.expiresAt > now;
+  const hasStaleFallback = cached && cached.staleExpiresAt > now;
 
-  if (cached && cached.expiresAt > now) return cached.value;
+  if (hasFreshCache) return cached.value;
 
   try {
     const igRes = await fetch(
@@ -80,10 +83,20 @@ async function getInstagramFeed(username, limit) {
       items,
     };
 
-    cache.set(cacheKey, { expiresAt: now + CACHE_TTL_MS, value: result });
+    cache.set(cacheKey, {
+      expiresAt: now + CACHE_TTL_MS,
+      staleExpiresAt: now + STALE_IF_ERROR_MS,
+      value: result,
+    });
     return result;
   } catch (err) {
-    if (cached) return { ...cached.value, stale: true };
+    if (hasStaleFallback) {
+      return {
+        ...cached.value,
+        stale: true,
+      };
+    }
+
     throw err;
   }
 }
