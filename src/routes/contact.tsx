@@ -24,8 +24,7 @@ function ContactPage() {
             Let's work together
           </h1>
           <p className="font-body text-muted-foreground leading-relaxed mb-12">
-            Whether you're planning a wedding, hosting an intimate gathering, or simply
-            want to bring beauty into your everyday — I'd love to hear from you.
+            Whether you're planning a wedding, hosting an intimate gathering, or simply want to bring beauty into your everyday, we'd love to hear from you.
           </p>
 
           <div className="space-y-8">

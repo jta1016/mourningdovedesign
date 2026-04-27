@@ -153,6 +153,6 @@
     background-size: cover, cover;
     background-position: center top, center top;
     background-repeat: no-repeat, repeat-y;
-    background-attachment: scroll, fixed;
+    background-attachment: fixed, fixed;
   }
 }

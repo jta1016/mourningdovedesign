@@ -54,7 +54,7 @@ function Index() {
             Flowers arranged with care, designed to feel effortless and alive.
           </h2>
           <p className="font-body text-muted-foreground leading-relaxed">
-            Each arrangement is a thoughtful composition — seasonal, textured, and
+            Each arrangement is a thoughtful composition: seasonal, textured, and
             entirely unique. Whether for a wedding, an intimate dinner, or a quiet
             moment at home, every stem is placed with purpose.
           </p>

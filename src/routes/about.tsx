@@ -38,14 +38,13 @@ function AboutPage() {
                 founded on a love for the wild, the romantic, and the beautifully imperfect.
               </p>
               <p>
-                Every arrangement is designed to feel organic and alive — drawing from seasonal
+                Every arrangement is designed to feel organic and alive, drawing from seasonal
                 blooms, unexpected textures, and a palette that honors the natural world. Whether
                 it's a lush wedding installation or a simple bouquet for your table, each piece
                 is made with quiet intention.
               </p>
               <p>
                 The studio operates by appointment from our space at 1724 S 13th St, Omaha, NE 68108.
-                We believe flowers should tell a story — yours.
               </p>
             </div>
           </div>
@@ -56,9 +55,7 @@ function AboutPage() {
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="font-heading text-3xl italic text-foreground mb-4">The Approach</h2>
           <p className="font-body text-muted-foreground leading-relaxed">
-            Seasonal. Textural. Intentional. Each design begins with what's beautiful right now —
-            garden roses in summer, dahlias in autumn, hellebores in winter. No two arrangements
-            are ever the same, and that's exactly the point.
+            Each design begins with what's beautiful right now: garden roses in summer, dahlias in autumn, hellebores in winter. No two arrangements are ever the same, and that's exactly the point.
           </p>
         </div>
       </section>
