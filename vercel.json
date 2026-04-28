@@ -3,6 +3,14 @@
   "buildCommand": "echo 'static site'",
   "installCommand": "",
   "outputDirectory": "site",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "mourningdovedesign.vercel.app" }],
+      "destination": "https://mourningdovedesign.com/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/api/instagram-feed", "destination": "/api/instagram-feed" },
     { "source": "/api/image-proxy", "destination": "/api/image-proxy" }
