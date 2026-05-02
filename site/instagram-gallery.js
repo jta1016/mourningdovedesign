@@ -498,7 +498,9 @@ class InstagramGallery extends HTMLElement {
       const payload = await response.json();
 
       if (!response.ok) {
-        throw new Error(payload?.details || payload?.error || "The gallery feed could not be loaded.");
+        throw new Error(
+          payload?.error || "The gallery is temporarily unavailable right now. Please check back shortly.",
+        );
       }
 
       const previousLightboxId =
