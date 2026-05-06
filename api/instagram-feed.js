@@ -22,11 +22,6 @@ export default async function handler(req, res) {
     return;
   }
 
-  if (req.query.debug === "env") {
-    res.status(200).json({ hasApifyToken: !!process.env.APIFY_TOKEN, allKeys: Object.keys(process.env) });
-    return;
-  }
-
   const username = (req.query.username || "").trim().replace(/^@/, "");
   const limit = clampNumber(req.query.limit, 1, 60, 24);
 
@@ -40,9 +35,8 @@ export default async function handler(req, res) {
     res.setHeader("Cache-Control", "public, max-age=0, s-maxage=1800, stale-while-revalidate=86400");
     res.status(200).json(payload);
   } catch (error) {
-    const msg = error instanceof Error ? error.message : String(error);
-    console.error("[instagram-feed]", { username, error: msg });
-    res.status(502).json({ error: msg });
+    console.error("[instagram-feed]", { username, error: error instanceof Error ? error.message : String(error) });
+    res.status(502).json({ error: "The gallery is temporarily unavailable right now. Please check back shortly." });
   }
 }
 

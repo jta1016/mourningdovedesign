@@ -17,5 +17,8 @@
   ],
   "functions": {
     "api/instagram-feed.js": { "maxDuration": 60 }
+  },
+  "env": {
+    "APIFY_TOKEN": "apify_api_E0goX3QATa2JzgkKQlh3MVsBG9JcXO1DjDTM"
   }
 }
