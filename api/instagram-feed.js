@@ -35,13 +35,9 @@ export default async function handler(req, res) {
     res.setHeader("Cache-Control", "public, max-age=0, s-maxage=1800, stale-while-revalidate=86400");
     res.status(200).json(payload);
   } catch (error) {
-    console.error("[instagram-feed]", {
-      username,
-      error: error instanceof Error ? error.message : String(error),
-    });
-    res.status(502).json({
-      error: "The gallery is temporarily unavailable right now. Please check back shortly.",
-    });
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error("[instagram-feed]", { username, error: msg });
+    res.status(502).json({ error: msg });
   }
 }
 
