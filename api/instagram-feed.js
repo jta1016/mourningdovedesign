@@ -22,6 +22,11 @@ export default async function handler(req, res) {
     return;
   }
 
+  if (req.query.debug === "env") {
+    res.status(200).json({ hasApifyToken: !!process.env.APIFY_TOKEN, keys: Object.keys(process.env).filter(k => k.startsWith("APIFY")) });
+    return;
+  }
+
   const username = (req.query.username || "").trim().replace(/^@/, "");
   const limit = clampNumber(req.query.limit, 1, 60, 24);
 
