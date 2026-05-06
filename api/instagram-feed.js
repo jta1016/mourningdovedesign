@@ -23,7 +23,7 @@ export default async function handler(req, res) {
   }
 
   if (req.query.debug === "env") {
-    res.status(200).json({ hasApifyToken: !!process.env.APIFY_TOKEN, keys: Object.keys(process.env).filter(k => k.startsWith("APIFY")) });
+    res.status(200).json({ hasApifyToken: !!process.env.APIFY_TOKEN, allKeys: Object.keys(process.env) });
     return;
   }
 
