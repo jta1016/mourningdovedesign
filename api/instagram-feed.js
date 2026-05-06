@@ -106,7 +106,7 @@ async function fetchViaApify(username, limit) {
   const raw = await response.json();
   if (!Array.isArray(raw)) throw new Error("Apify returned unexpected format.");
 
-  return raw.map(normalizeItem).filter(Boolean);
+  return raw.map(normalizeItem).filter(Boolean).sort((a, b) => new Date(b.postedAt) - new Date(a.postedAt));
 }
 
 function normalizeItem(item) {
