@@ -14,5 +14,8 @@
   "rewrites": [
     { "source": "/api/instagram-feed", "destination": "/api/instagram-feed" },
     { "source": "/api/image-proxy", "destination": "/api/image-proxy" }
-  ]
+  ],
+  "functions": {
+    "api/instagram-feed.js": { "maxDuration": 60 }
+  }
 }
