@@ -13,7 +13,8 @@
   ],
   "rewrites": [
     { "source": "/api/instagram-feed", "destination": "/api/instagram-feed" },
-    { "source": "/api/image-proxy", "destination": "/api/image-proxy" }
+    { "source": "/api/image-proxy", "destination": "/api/image-proxy" },
+    { "source": "/api/video-proxy", "destination": "/api/video-proxy" }
   ],
   "functions": {
     "api/instagram-feed.js": { "maxDuration": 60 }

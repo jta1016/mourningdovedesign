@@ -183,13 +183,32 @@ template.innerHTML = `
       opacity: 0.95;
     }
 
-    .tile img {
+    .tile img,
+    .tile video {
       display: block;
       height: 100%;
       object-fit: cover;
       width: 100%;
     }
 
+    .video-badge {
+      background: rgba(0, 0, 0, 0.52);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.75rem;
+      line-height: 1;
+      padding: 0.32rem 0.5rem 0.32rem 0.6rem;
+      pointer-events: none;
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      transition: opacity 200ms ease;
+      z-index: 2;
+    }
+
+    .tile[data-playing="true"] .video-badge {
+      opacity: 0;
+    }
 
     .lightbox {
       inset: 0;
@@ -245,6 +264,22 @@ template.innerHTML = `
       max-width: 100%;
       object-fit: contain;
       width: auto;
+    }
+
+    .viewer-video {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 24px;
+      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.35);
+      display: block;
+      max-height: 72vh;
+      max-width: 100%;
+      outline: none;
+      width: auto;
+    }
+
+    .viewer-image[hidden],
+    .viewer-video[hidden] {
+      display: none;
     }
 
     .viewer-caption {
@@ -372,6 +407,7 @@ template.innerHTML = `
         <figure class="viewer">
           <a class="viewer-image-link" target="_blank" rel="noopener noreferrer">
             <img class="viewer-image" alt="" />
+            <video class="viewer-video" playsinline controls loop hidden></video>
           </a>
           <figcaption class="viewer-caption"></figcaption>
         </figure>
@@ -400,6 +436,7 @@ class InstagramGallery extends HTMLElement {
     this.lightboxNode = this.shadowRoot.querySelector(".lightbox");
     this.viewerLinkNode = this.shadowRoot.querySelector(".viewer-image-link");
     this.viewerImageNode = this.shadowRoot.querySelector(".viewer-image");
+    this.viewerVideoNode = this.shadowRoot.querySelector(".viewer-video");
     this.viewerCaptionNode = this.shadowRoot.querySelector(".viewer-caption");
     this.previousButton = this.shadowRoot.querySelector(".prev");
     this.nextButton = this.shadowRoot.querySelector(".next");
@@ -435,6 +472,10 @@ class InstagramGallery extends HTMLElement {
     this.gridNode.removeEventListener("click", this.handleTileClick);
     document.removeEventListener("keydown", this.handleKeydown);
     this.unlockScroll();
+    if (this._rowObserver) {
+      this._rowObserver.disconnect();
+      this._rowObserver = null;
+    }
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
@@ -551,6 +592,20 @@ class InstagramGallery extends HTMLElement {
     }
   }
 
+  trimToCompleteRows() {
+    const style = getComputedStyle(this.gridNode);
+    // Skip in mobile horizontal-scroll mode
+    if (style.gridAutoFlow === "column") return;
+    const cols = style.gridTemplateColumns.split(" ").filter(Boolean).length;
+    if (cols <= 1) return;
+    const tiles = this.gridNode.querySelectorAll(".tile");
+    const total = tiles.length;
+    const remainder = total % cols;
+    tiles.forEach((tile, i) => {
+      tile.style.display = remainder > 0 && i >= total - remainder ? "none" : "";
+    });
+  }
+
   renderMeta() {}
 
   renderGrid() {
@@ -563,8 +618,14 @@ class InstagramGallery extends HTMLElement {
     this.gridNode.dataset.hidden = "false";
     this.gridNode.innerHTML = this.items
       .map((item, index) => {
-        const safeAlt = escapeHtml(item.alt || item.caption || `Gallery image ${index + 1}`);
+        const safeAlt = escapeHtml(item.alt || item.caption || `Gallery item ${index + 1}`);
         const safeThumb = escapeAttribute(item.thumbnailUrl || item.imageUrl);
+        const label = item.isVideo ? "Open video" : "Open image";
+
+        const media = item.isVideo
+          ? `<video src="${escapeAttribute(item.videoUrl)}" poster="${safeThumb}" muted loop preload="none" playsinline></video>
+             <span class="video-badge" aria-hidden="true">&#9654;</span>`
+          : `<img src="${safeThumb}" alt="${safeAlt}" loading="lazy" decoding="async" />`;
 
         return `
           <button
@@ -572,15 +633,40 @@ class InstagramGallery extends HTMLElement {
             part="tile"
             type="button"
             data-index="${index}"
-            aria-label="Open image ${index + 1} of ${this.items.length}"
+            data-video="${item.isVideo ? "true" : "false"}"
+            aria-label="${label} ${index + 1} of ${this.items.length}"
           >
-            <img src="${safeThumb}" alt="${safeAlt}" loading="lazy" decoding="async" />
+            ${media}
           </button>
         `;
       })
       .join("");
 
+    this.attachVideoHoverListeners();
     this.renderDots();
+
+    if (!this._rowObserver) {
+      this._rowObserver = new ResizeObserver(() => this.trimToCompleteRows());
+      this._rowObserver.observe(this.gridNode);
+    }
+    this.trimToCompleteRows();
+  }
+
+  attachVideoHoverListeners() {
+    this.gridNode.querySelectorAll('.tile[data-video="true"]').forEach((tile) => {
+      const video = tile.querySelector("video");
+      if (!video) return;
+
+      tile.addEventListener("mouseenter", () => {
+        video.play().then(() => { tile.dataset.playing = "true"; }).catch(() => {});
+      });
+
+      tile.addEventListener("mouseleave", () => {
+        video.pause();
+        video.currentTime = 0;
+        delete tile.dataset.playing;
+      });
+    });
   }
 
   renderDots() {
@@ -626,6 +712,7 @@ class InstagramGallery extends HTMLElement {
   }
 
   closeLightbox() {
+    this.stopLightboxVideo();
     this.lightboxIndex = -1;
     this.lightboxNode.hidden = true;
     this.lightboxNode.setAttribute("aria-hidden", "true");
@@ -654,13 +741,34 @@ class InstagramGallery extends HTMLElement {
       return;
     }
 
-    this.viewerImageNode.src = item.imageUrl;
-    this.viewerImageNode.alt = item.alt || item.caption || "Full-size gallery image";
+    this.stopLightboxVideo();
     this.viewerLinkNode.href = item.permalink || "#";
     this.viewerCaptionNode.textContent = item.caption || "";
 
+    if (item.isVideo) {
+      this.viewerImageNode.hidden = true;
+      this.viewerVideoNode.hidden = false;
+      this.viewerVideoNode.src = item.videoUrl;
+      this.viewerVideoNode.poster = item.thumbnailUrl || item.imageUrl;
+      this.viewerVideoNode.muted = false;
+      this.viewerVideoNode.play().catch(() => {});
+    } else {
+      this.viewerVideoNode.hidden = true;
+      this.viewerImageNode.hidden = false;
+      this.viewerImageNode.src = item.imageUrl;
+      this.viewerImageNode.alt = item.alt || item.caption || "Full-size gallery image";
+    }
+
     this.preloadNeighbor(this.lightboxIndex - 1);
     this.preloadNeighbor(this.lightboxIndex + 1);
+  }
+
+  stopLightboxVideo() {
+    if (!this.viewerVideoNode.paused) {
+      this.viewerVideoNode.pause();
+    }
+    this.viewerVideoNode.src = "";
+    this.viewerVideoNode.hidden = true;
   }
 
   preloadNeighbor(index) {
@@ -671,7 +779,7 @@ class InstagramGallery extends HTMLElement {
     const wrappedIndex = (index + this.items.length) % this.items.length;
     const neighbor = this.items[wrappedIndex];
 
-    if (!neighbor?.imageUrl) {
+    if (!neighbor?.imageUrl || neighbor.isVideo) {
       return;
     }
 
