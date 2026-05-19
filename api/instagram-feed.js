@@ -32,7 +32,7 @@ export default async function handler(req, res) {
 
   try {
     const payload = await getInstagramFeed(username, limit);
-    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800");
+    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=43200, stale-while-revalidate=604800");
     res.status(200).json(payload);
   } catch (error) {
     console.error("[instagram-feed]", { username, error: error instanceof Error ? error.message : String(error) });
