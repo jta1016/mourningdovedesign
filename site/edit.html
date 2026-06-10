@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Edit Your Website — Mourning Dove Design</title>
+  <link rel="icon" href="assets/favicon-light.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f6f9;
+      --card: #ffffff;
+      --text: #242f3a;
+      --muted: #5e6a77;
+      --primary: #607489;
+      --border: #cad6df;
+      --accent: #9d7d7e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito Sans', sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 2.5rem 1.25rem 6rem; }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 2.2rem;
+      margin: 0 0 0.25rem;
+    }
+    .sub { color: var(--muted); margin: 0 0 2rem; font-size: 0.95rem; }
+    .group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .group h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      margin: 0 0 1rem;
+      color: var(--primary);
+    }
+    label { display: block; font-weight: 600; font-size: 0.85rem; margin: 1rem 0 0.3rem; }
+    label:first-of-type { margin-top: 0; }
+    .hint { font-weight: 400; color: var(--muted); }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+    }
+    input:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+    textarea { resize: vertical; min-height: 2.6rem; }
+    .savebar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 1px solid var(--border);
+      padding: 0.9rem 1.25rem;
+    }
+    .savebar-inner { max-width: 640px; margin: 0 auto; display: flex; gap: 1rem; align-items: center; }
+    button {
+      font: inherit;
+      font-weight: 600;
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 0.65rem 1.6rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: default; }
+    #status { font-size: 0.9rem; }
+    #status.ok { color: #3a7d44; }
+    #status.err { color: #a04444; }
+    .loading { color: var(--muted); text-align: center; padding: 3rem 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Edit your website</h1>
+    <p class="sub">
+      Change any text below and press <strong>Save</strong>. Your changes appear on
+      <a href="https://mourningdovedesign.com" target="_blank" rel="noopener">mourningdovedesign.com</a>
+      about a minute later. If you make a mistake, just fix it and save again.
+    </p>
+
+    <div class="group">
+      <h2>Password</h2>
+      <label for="password">Your edit password <span class="hint">(ask John if you don't have it)</span></label>
+      <input type="password" id="password" autocomplete="current-password" />
+    </div>
+
+    <div id="form" class="loading">Loading the current website text…</div>
+  </div>
+
+  <div class="savebar">
+    <div class="savebar-inner">
+      <button id="save" disabled>Save</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <script>
+    const FIELDS = [
+      { group: 'Everywhere', items: [
+        { key: 'tagline', label: 'Tagline', hint: 'shown under the logo and in the footer', rows: 1 },
+      ]},
+      { group: 'Home page', items: [
+        { key: 'home_eyebrow', label: 'Small line above the heading', rows: 1 },
+        { key: 'home_heading', label: 'Main heading', rows: 2 },
+        { key: 'home_body', label: 'Paragraph under the heading', rows: 4 },
+        { key: 'home_cta_heading', label: '"Get in touch" heading', rows: 1 },
+        { key: 'home_cta_body', label: '"Get in touch" text', rows: 2 },
+      ]},
+      { group: 'About page', items: [
+        { key: 'about_name', label: 'Your name', rows: 1 },
+        { key: 'about_p1', label: 'First paragraph', rows: 3 },
+        { key: 'about_p2', label: 'Second paragraph', rows: 4 },
+        { key: 'about_p3', label: 'Third paragraph', rows: 2 },
+        { key: 'approach_heading', label: '"The Approach" heading', rows: 1 },
+        { key: 'approach_body', label: '"The Approach" text', rows: 3 },
+      ]},
+      { group: 'Contact page', items: [
+        { key: 'contact_heading', label: 'Heading', rows: 1 },
+        { key: 'contact_body', label: 'Intro paragraph', rows: 3 },
+        { key: 'contact_address', label: 'Studio address', hint: 'line breaks are kept', rows: 2 },
+        { key: 'contact_note', label: 'Note under the address', rows: 1 },
+      ]},
+    ];
+
+    const form = document.getElementById('form');
+    const saveBtn = document.getElementById('save');
+    const status = document.getElementById('status');
+    const passwordInput = document.getElementById('password');
+    passwordInput.value = sessionStorage.getItem('mdd-edit-pw') || '';
+
+    function setStatus(msg, cls) {
+      status.textContent = msg;
+      status.className = cls || '';
+    }
+
+    function buildForm(content) {
+      form.classList.remove('loading');
+      form.innerHTML = '';
+      for (const section of FIELDS) {
+        const box = document.createElement('div');
+        box.className = 'group';
+        const h = document.createElement('h2');
+        h.textContent = section.group;
+        box.appendChild(h);
+        for (const f of section.items) {
+          const label = document.createElement('label');
+          label.htmlFor = 'f-' + f.key;
+          label.textContent = f.label + ' ';
+          if (f.hint) {
+            const hint = document.createElement('span');
+            hint.className = 'hint';
+            hint.textContent = '(' + f.hint + ')';
+            label.appendChild(hint);
+          }
+          const ta = document.createElement('textarea');
+          ta.id = 'f-' + f.key;
+          ta.dataset.key = f.key;
+          ta.rows = f.rows || 2;
+          ta.value = content[f.key] || '';
+          box.appendChild(label);
+          box.appendChild(ta);
+        }
+        form.appendChild(box);
+      }
+      saveBtn.disabled = false;
+    }
+
+    fetch('/api/update-content')
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.content) buildForm(data.content);
+        else throw new Error(data && data.error);
+      })
+      .catch(err => {
+        form.textContent = (err && err.message) || 'Could not load the website text. Try refreshing the page.';
+      });
+
+    saveBtn.addEventListener('click', async () => {
+      const password = passwordInput.value.trim();
+      if (!password) {
+        setStatus('Please type the edit password first.', 'err');
+        passwordInput.focus();
+        return;
+      }
+      const content = {};
+      document.querySelectorAll('textarea[data-key]').forEach(ta => {
+        content[ta.dataset.key] = ta.value;
+      });
+      saveBtn.disabled = true;
+      setStatus('Saving…');
+      try {
+        const resp = await fetch('/api/update-content', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password, content }),
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok) {
+          sessionStorage.setItem('mdd-edit-pw', password);
+          setStatus('✓ Saved! Your changes will be live in about a minute.', 'ok');
+        } else {
+          setStatus(data.error || 'Could not save. Please try again.', 'err');
+        }
+      } catch (e) {
+        setStatus('Could not save — check your internet connection and try again.', 'err');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -80,12 +80,25 @@ mourningdovecj@gmail.com · @mourningdovedesign · mourningdovedesign.com
 | **Gmail** | Business email | gmail.com | mourningdovecj@gmail.com | (yours) | (yours) |
 | **Instagram** | @mourningdovedesign | instagram.com | (yours) | (yours) | (yours) |
 
-Technical note (for whoever maintains the site): the Apify API token lives in `vercel.json` in the website code. If the Apify account ever changes, update that one line and the Instagram feed keeps working.
+Technical notes (for whoever maintains the site):
+- The Apify API token lives in `vercel.json` in the website code. If the Apify account ever changes, update that one line and the Instagram feed keeps working.
+- The `/edit` page needs two environment variables set in the Vercel project: `EDIT_PASSWORD` (Carley's edit password) and `CONTENT_GITHUB_TOKEN` (a fine-grained GitHub token with read/write access to this repo's contents). Saving from `/edit` commits `site/content.json` to the `main` branch, which triggers a redeploy.
 
 ---
 
-## 5. Common tasks
+## 5. Editing the website yourself — no GitHub needed ✏️
 
+Go to **https://mourningdovedesign.com/edit**, type your edit password, change any text, and press **Save**. The site updates itself about a minute later. That's it — every heading and paragraph on the Home, About, and Contact pages can be changed there.
+
+- Edit password: _____________
+- If you make a mistake, just fix the text and save again.
+- Photos and layout changes still go through GitHub (ask whoever maintains the site).
+
+---
+
+## 6. Common tasks
+
+- **Change the words on the website** → use https://mourningdovedesign.com/edit (see above).
 - **Reorder business cards** → send `Business Card — print file.pdf` to any print shop (standard 3.5 × 2 in).
 - **Change a photo on the website** → replace the matching file in `site/assets/` on GitHub.
 - **Keep the domain alive** → make sure Cloudflare has a valid payment card; it renews automatically each April.
