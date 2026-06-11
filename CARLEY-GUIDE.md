@@ -21,6 +21,8 @@ Everything you need to own and run Mourning Dove Design, in one place.
 - `Logo — final (high-res).png` — the finished dove, full resolution
 - `Logo — with name (website header).png` — dove + "Mourning Dove Design" lockup used at the top of the website
 
+**Your logo embosser** — the physical embosser stamp was made with `Logo — THICK.png` as the artwork. If the insert ever needs replacing (or you want a new embosser), order here and upload the THICK logo PNG as the design: https://www.amazon.com/dp/B0CHJZC9PX
+
 **2 — Business Cards**
 - `Business Card — FRONT (3.5 x 2 in).png` and `Business Card — BACK (3.5 x 2 in).png` — the final design
 - `Business Card — print file.pdf` — print-ready file; send this to any printer to reorder cards
@@ -100,6 +102,7 @@ Go to **https://mourningdovedesign.com/edit**, type your edit password, and pres
 
 - **Change the words on the website** → use https://mourningdovedesign.com/edit (see above).
 - **Reorder business cards** → send `Business Card — print file.pdf` to any print shop (standard 3.5 × 2 in).
+- **Replace the logo embosser insert** → order from https://www.amazon.com/dp/B0CHJZC9PX and upload `Logo — THICK.png` as the artwork.
 - **Change a photo on the website** → replace the matching file in `site/assets/` on GitHub.
 - **Keep the domain alive** → make sure Cloudflare has a valid payment card; it renews automatically each April.
 - **Instagram feed stopped updating** → check the Apify account is active and the token in `vercel.json` is valid.
