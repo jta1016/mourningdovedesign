@@ -39,12 +39,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    if (req.method === "GET") {
-      const { content } = await fetchCurrentFile();
-      res.status(200).json({ content });
-      return;
-    }
-
     if (req.method !== "POST") {
       res.status(405).json({ error: "Method not allowed." });
       return;
@@ -53,6 +47,13 @@ export default async function handler(req, res) {
     const body = req.body || {};
     if (!passwordMatches(body.password)) {
       res.status(401).json({ error: "That password doesn't look right." });
+      return;
+    }
+
+    // Unlock step: password is good, hand back the current text to edit.
+    if (body.verify) {
+      const { content } = await fetchCurrentFile();
+      res.status(200).json({ ok: true, content });
       return;
     }
 

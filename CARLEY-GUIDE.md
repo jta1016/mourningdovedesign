@@ -88,7 +88,7 @@ Technical notes (for whoever maintains the site):
 
 ## 5. Editing the website yourself — no GitHub needed ✏️
 
-Go to **https://mourningdovedesign.com/edit**, type your edit password, change any text, and press **Save**. The site updates itself about a minute later. That's it — every heading and paragraph on the Home, About, and Contact pages can be changed there.
+Go to **https://mourningdovedesign.com/edit**, type your edit password, and press **Unlock**. Change any text, then press **Save**. The site updates itself about a minute later. That's it — every heading and paragraph on the Home, About, and Contact pages can be changed there.
 
 - Edit password: _____________
 - If you make a mistake, just fix the text and save again.
