@@ -86,7 +86,10 @@
     #status { font-size: 0.9rem; }
     #status.ok { color: #3a7d44; }
     #status.err { color: #a04444; }
-    .loading { color: var(--muted); text-align: center; padding: 3rem 0; }
+    .unlock-row { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
+    #unlock-status { font-size: 0.9rem; }
+    #unlock-status.err { color: #a04444; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -98,16 +101,20 @@
       about a minute later. If you make a mistake, just fix it and save again.
     </p>
 
-    <div class="group">
+    <div class="group" id="password-group">
       <h2>Password</h2>
       <label for="password">Your edit password <span class="hint">(ask John if you don't have it)</span></label>
       <input type="password" id="password" autocomplete="current-password" />
+      <div class="unlock-row">
+        <button id="unlock">Unlock</button>
+        <span id="unlock-status"></span>
+      </div>
     </div>
 
-    <div id="form" class="loading">Loading the current website text…</div>
+    <div id="form" hidden></div>
   </div>
 
-  <div class="savebar">
+  <div class="savebar" id="savebar" hidden>
     <div class="savebar-inner">
       <button id="save" disabled>Save</button>
       <span id="status"></span>
@@ -146,6 +153,10 @@
     const saveBtn = document.getElementById('save');
     const status = document.getElementById('status');
     const passwordInput = document.getElementById('password');
+    const passwordGroup = document.getElementById('password-group');
+    const unlockBtn = document.getElementById('unlock');
+    const unlockStatus = document.getElementById('unlock-status');
+    const savebar = document.getElementById('savebar');
     passwordInput.value = sessionStorage.getItem('mdd-edit-pw') || '';
 
     function setStatus(msg, cls) {
@@ -153,8 +164,12 @@
       status.className = cls || '';
     }
 
+    function setUnlockStatus(msg, cls) {
+      unlockStatus.textContent = msg;
+      unlockStatus.className = cls || '';
+    }
+
     function buildForm(content) {
-      form.classList.remove('loading');
       form.innerHTML = '';
       for (const section of FIELDS) {
         const box = document.createElement('div');
@@ -185,15 +200,48 @@
       saveBtn.disabled = false;
     }
 
-    fetch('/api/update-content')
-      .then(r => r.json())
-      .then(data => {
-        if (data && data.content) buildForm(data.content);
-        else throw new Error(data && data.error);
-      })
-      .catch(err => {
-        form.textContent = (err && err.message) || 'Could not load the website text. Try refreshing the page.';
-      });
+    async function unlock(password, quiet) {
+      unlockBtn.disabled = true;
+      setUnlockStatus(quiet ? '' : 'Checking…');
+      try {
+        const resp = await fetch('/api/update-content', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password, verify: true }),
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok && data.content) {
+          sessionStorage.setItem('mdd-edit-pw', password);
+          buildForm(data.content);
+          passwordGroup.hidden = true;
+          form.hidden = false;
+          savebar.hidden = false;
+        } else if (!quiet) {
+          setUnlockStatus(data.error || "That password doesn't look right.", 'err');
+        }
+      } catch (e) {
+        if (!quiet) setUnlockStatus('Could not check the password — check your internet connection and try again.', 'err');
+      } finally {
+        unlockBtn.disabled = false;
+      }
+    }
+
+    unlockBtn.addEventListener('click', () => {
+      const password = passwordInput.value.trim();
+      if (!password) {
+        setUnlockStatus('Please type the edit password first.', 'err');
+        passwordInput.focus();
+        return;
+      }
+      unlock(password, false);
+    });
+
+    passwordInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') unlockBtn.click();
+    });
+
+    // Already unlocked earlier in this browser tab? Skip the password step.
+    if (passwordInput.value) unlock(passwordInput.value, true);
 
     saveBtn.addEventListener('click', async () => {
       const password = passwordInput.value.trim();
