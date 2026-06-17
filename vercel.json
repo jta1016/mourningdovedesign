@@ -15,6 +15,7 @@
     { "source": "/edit", "destination": "/edit.html" },
     { "source": "/api/instagram-feed", "destination": "/api/instagram-feed" },
     { "source": "/api/update-content", "destination": "/api/update-content" },
+    { "source": "/api/send-inquiry", "destination": "/api/send-inquiry" },
     { "source": "/api/image-proxy", "destination": "/api/image-proxy" },
     { "source": "/api/video-proxy", "destination": "/api/video-proxy" }
   ],

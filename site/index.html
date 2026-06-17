@@ -229,22 +229,44 @@
       font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 3.25rem);
       font-style: italic; color: var(--foreground); margin-bottom: 2rem; font-weight: 400;
     }
-    .contact-body { font-family: var(--font-body); color: var(--muted-foreground); line-height: 1.75; margin-bottom: 3rem; }
-    .contact-items { display: flex; flex-direction: column; gap: 2rem; }
-    .contact-label {
-      font-family: var(--font-body); font-size: 0.7rem;
-      letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--muted-foreground); margin-bottom: 0.5rem;
+    .contact-body { font-family: var(--font-body); color: var(--muted-foreground); line-height: 1.75; margin-bottom: 2.5rem; }
+
+    /* INQUIRY FORM */
+    .inquiry-form { text-align: left; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+    .form-field { margin-bottom: 1.1rem; }
+    .form-label {
+      display: block; font-family: var(--font-body); font-size: 0.68rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted-foreground); margin-bottom: 0.4rem;
     }
-    .contact-value {
-      font-family: var(--font-heading); font-size: 1.25rem;
-      color: var(--foreground); text-decoration: none; transition: color 0.2s; font-weight: 400;
+    .form-input, .form-select, .form-textarea {
+      width: 100%; font-family: var(--font-body); font-size: 0.95rem;
+      color: var(--foreground); background: color-mix(in oklab, var(--secondary) 50%, white);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.6rem 0.75rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none; -webkit-appearance: none;
     }
-    .contact-value:hover { color: var(--primary); }
-    .contact-sub {
-      font-family: var(--font-body); font-size: 0.85rem;
-      color: var(--muted-foreground); margin-top: 0.25rem;
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 15%, transparent);
     }
+    .form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235e6a77' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.75rem center; padding-right: 2.5rem; cursor: pointer; }
+    .form-textarea { resize: vertical; min-height: 7rem; }
+    .form-submit {
+      width: 100%; margin-top: 0.5rem;
+      font-family: var(--font-body); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: white; background: var(--primary);
+      border: none; border-radius: 6px; padding: 0.85rem 2rem;
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    .form-submit:hover { opacity: 0.85; }
+    .form-submit:disabled { opacity: 0.5; cursor: default; }
+    .form-message { margin-top: 1rem; font-family: var(--font-body); font-size: 0.9rem; text-align: center; }
+    .form-message.ok { color: #3d7a4a; }
+    .form-message.err { color: #a04444; }
 
     /* FOOTER */
     footer {
@@ -453,22 +475,52 @@
         <h1 class="contact-heading" data-edit="contact_heading">Let's work together</h1>
         <p class="contact-body" data-edit="contact_body">Whether you're planning a wedding, hosting an intimate gathering, or simply want to bring beauty into your everyday, we'd love to hear from you.</p>
 
-        <div class="contact-items">
-          <div>
-            <p class="contact-label">Email</p>
-            <a href="mailto:mourningdovecj@gmail.com" class="contact-value">mourningdovecj@gmail.com</a>
+        <form class="inquiry-form" id="inquiry-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="inq-name">Name</label>
+              <input class="form-input" type="text" id="inq-name" name="name" required autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="inq-email">Email</label>
+              <input class="form-input" type="email" id="inq-email" name="email" required autocomplete="email" />
+            </div>
           </div>
-          <div>
-            <p class="contact-label">Instagram</p>
-            <a href="https://instagram.com/mourningdovedesign" target="_blank" rel="noopener noreferrer" class="contact-value">@mourningdovedesign</a>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="inq-date">Event Date</label>
+              <input class="form-input" type="date" id="inq-date" name="date" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="inq-location">Location</label>
+              <input class="form-input" type="text" id="inq-location" name="location" placeholder="Venue or city" />
+            </div>
           </div>
-          <div>
-            <p class="contact-label">Studio</p>
-            <p class="contact-value" style="cursor: default; white-space: pre-line;" data-edit="contact_address">1724 S 13th St
-Omaha, NE 68108</p>
-            <p class="contact-sub" data-edit="contact_note">By appointment only</p>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="inq-budget">Estimated Floral Budget</label>
+              <select class="form-select" id="inq-budget" name="budget">
+                <option value="" disabled selected>Select a range</option>
+                <option>Under $500</option>
+                <option>$500 – $1,000</option>
+                <option>$1,000 – $2,500</option>
+                <option>$2,500 – $5,000</option>
+                <option>$5,000 – $10,000</option>
+                <option>$10,000+</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="inq-subject">Subject</label>
+              <input class="form-input" type="text" id="inq-subject" name="subject" placeholder="e.g. Wedding florals" />
+            </div>
           </div>
-        </div>
+          <div class="form-field">
+            <label class="form-label" for="inq-message">Message</label>
+            <textarea class="form-textarea" id="inq-message" name="message" required placeholder="Tell us about your event and vision…"></textarea>
+          </div>
+          <button class="form-submit" type="submit" id="inq-submit">Send Inquiry</button>
+          <p class="form-message" id="inq-message-status"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -526,6 +578,53 @@ Omaha, NE 68108</p>
   // Restore last visited page
   const saved = localStorage.getItem('mdd-page');
   if (saved) showPage(saved);
+
+  // Inquiry form
+  document.getElementById('inquiry-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('inq-submit');
+    const msg = document.getElementById('inq-message-status');
+    const data = {
+      name: document.getElementById('inq-name').value.trim(),
+      email: document.getElementById('inq-email').value.trim(),
+      date: document.getElementById('inq-date').value,
+      location: document.getElementById('inq-location').value.trim(),
+      budget: document.getElementById('inq-budget').value,
+      subject: document.getElementById('inq-subject').value.trim(),
+      message: document.getElementById('inq-message').value.trim(),
+    };
+    if (!data.name || !data.email || !data.message) {
+      msg.textContent = 'Please fill in your name, email, and message.';
+      msg.className = 'form-message err';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    msg.textContent = '';
+    msg.className = 'form-message';
+    try {
+      const resp = await fetch('/api/send-inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await resp.json();
+      if (resp.ok && result.ok) {
+        msg.textContent = 'Your inquiry was sent. Carley will be in touch soon.';
+        msg.className = 'form-message ok';
+        e.target.reset();
+      } else {
+        msg.textContent = result.error || 'Something went wrong. Please try again.';
+        msg.className = 'form-message err';
+      }
+    } catch {
+      msg.textContent = 'Could not send — check your connection and try again.';
+      msg.className = 'form-message err';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Inquiry';
+    }
+  });
 
   // Editable text: content.json overrides the defaults baked into this file.
   // It is updated through /edit (see api/update-content.js).
