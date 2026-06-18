@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Share Your Thoughts — Mourning Dove Design</title>
+  <link rel="icon" href="assets/favicon-light.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f6f9;
+      --card: #ffffff;
+      --text: #242f3a;
+      --muted: #5e6a77;
+      --primary: #607489;
+      --border: #cad6df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+    .wrap { width: 100%; max-width: 480px; }
+    .logo {
+      display: block;
+      width: 3.5rem;
+      height: 3.5rem;
+      margin: 0 auto 1.25rem;
+      mix-blend-mode: multiply;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 2rem;
+      font-style: italic;
+      text-align: center;
+      margin: 0 0 0.5rem;
+      color: var(--text);
+    }
+    .sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0 2rem;
+      line-height: 1.6;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .field { margin-bottom: 1.25rem; }
+    input[type="text"], textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 15%, transparent);
+    }
+    textarea { resize: vertical; min-height: 8rem; }
+    button {
+      width: 100%;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: white;
+      background: var(--primary);
+      border: none;
+      border-radius: 6px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 0.25rem;
+    }
+    button:hover { opacity: 0.85; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    #status {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    #status.err { color: #a04444; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <img src="assets/logo.png" class="logo" alt="Mourning Dove Design" />
+    <h1>Share your thoughts</h1>
+    <p class="sub">We'd love to hear about your experience.</p>
+
+    <div class="card">
+      <form id="feedback-form" novalidate>
+        <div class="field">
+          <label for="fb-name">Your name <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></label>
+          <input type="text" id="fb-name" name="name" autocomplete="name" placeholder="e.g. Sarah M." />
+        </div>
+        <div class="field">
+          <label for="fb-message">Your thoughts</label>
+          <textarea id="fb-message" name="message" placeholder="Tell us about your experience…"></textarea>
+        </div>
+        <button type="submit" id="fb-submit">Send</button>
+        <p id="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('feedback-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('fb-submit');
+      const status = document.getElementById('status');
+      const name = document.getElementById('fb-name').value.trim();
+      const message = document.getElementById('fb-message').value.trim();
+
+      if (!message) {
+        status.textContent = 'Please share your thoughts before sending.';
+        status.className = 'err';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      status.textContent = '';
+      status.className = '';
+
+      try {
+        const resp = await fetch('/api/send-feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, message }),
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok) {
+          document.querySelector('.card').innerHTML = '<p style="text-align:center;font-family:\'Cormorant Garamond\',serif;font-size:1.35rem;font-style:italic;color:#607489;margin:1.5rem 0;">Thank you — this means a lot to us.</p>';
+        } else {
+          status.textContent = data.error || 'Something went wrong. Please try again.';
+          status.className = 'err';
+          btn.disabled = false;
+          btn.textContent = 'Send';
+        }
+      } catch {
+        status.textContent = 'Could not send — check your connection and try again.';
+        status.className = 'err';
+        btn.disabled = false;
+        btn.textContent = 'Send';
+      }
+    });
+  </script>
+</body>
+</html>
