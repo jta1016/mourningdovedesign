@@ -1,4 +1,4 @@
-const TO_ADDRESS = "mourningdovedesigncj@gmail.com";
+const TO_ADDRESS = "mourningdovecj@gmail.com";
 const FROM_ADDRESS = "Mourning Dove Design <noreply@mourningdovedesign.com>";
 const RESEND_API = "https://api.resend.com/emails";
 
