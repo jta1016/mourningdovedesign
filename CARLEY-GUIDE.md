@@ -49,7 +49,6 @@ Everything you need to own and run Mourning Dove Design, in one place.
 | Main text (deep blue-gray) | `#242F3A` |
 | Muted text | `#5E6A77` |
 | Primary (dusty blue) | `#607489` |
-| Accent (dusty rose) | `#9D7D7E` |
 | Border | `#CAD6DF` |
 
 **Card / contact info**
@@ -62,9 +61,11 @@ mourningdovecj@gmail.com · @mourningdovedesign · mourningdovedesign.com
 ## 3. How the website works
 
 - The site is **static files hosted on Vercel** (free plan — no monthly cost).
-- The domain **mourningdovedesign.com** is registered at **Cloudflare** — about **$11/year**, current registration runs through **April 26, 2027**. This is the only recurring cost.
+- The domain **mourningdovedesign.com** is registered at **Cloudflare** — about **$11/year**, current registration runs through **April 26, 2027**. The Cloudflare account is now under mourningdovecj@gmail.com. This is the only recurring cost.
 - The **Instagram section updates itself**: a small service (Apify) checks @mourningdovedesign roughly twice a day and the site shows the latest posts. Post to Instagram and the website follows — nothing to do.
 - To change anything on the site: edit the files in the GitHub repo (`site/` folder). Vercel automatically republishes within a minute of any change to the `main` branch.
+- **Contact form**: visitors can submit event inquiries at https://mourningdovedesign.com/contact. Submissions are emailed to mourningdovecj@gmail.com via Resend.
+- **Testimonials page**: https://mourningdovedesign.com/feedback — a simple form (name optional, message required) you can send to clients after an event. Submissions arrive in your inbox labeled "Testimonial."
 
 ---
 
@@ -75,9 +76,10 @@ mourningdovecj@gmail.com · @mourningdovedesign · mourningdovedesign.com
 | Service | What it controls | Where to log in | Account | Email | Password |
 |---|---|---|---|---|---|
 | **Vercel** | Website hosting | vercel.com | `jta1016` (team "jta1016's projects", project `mourningdovedesign`) | _____________ | _____________ |
-| **Cloudflare** | The domain mourningdovedesign.com | dash.cloudflare.com | — | _____________ | _____________ |
+| **Cloudflare** | The domain mourningdovedesign.com | dash.cloudflare.com | mourningdovecj@gmail.com | (yours) | (yours) |
 | **GitHub** | Website code & images | github.com | `jta1016/mourningdovedesign` | _____________ | _____________ |
 | **Apify** | Instagram feed on the site | console.apify.com | — | _____________ | _____________ |
+| **Resend** | Sends contact form and testimonial emails | resend.com | — | _____________ | _____________ |
 | **Google Drive** | This Brand Kit folder | drive.google.com | shared from johnanderson1016@gmail.com | _____________ | _____________ |
 | **Gmail** | Business email | gmail.com | mourningdovecj@gmail.com | (yours) | (yours) |
 | **Instagram** | @mourningdovedesign | instagram.com | (yours) | (yours) | (yours) |
@@ -85,6 +87,7 @@ mourningdovecj@gmail.com · @mourningdovedesign · mourningdovedesign.com
 Technical notes (for whoever maintains the site):
 - The Apify API token lives in `vercel.json` in the website code. If the Apify account ever changes, update that one line and the Instagram feed keeps working.
 - The `/edit` page needs two environment variables set in the Vercel project: `EDIT_PASSWORD` (Carley's edit password) and `CONTENT_GITHUB_TOKEN` (a fine-grained GitHub token with read/write access to this repo's contents). Saving from `/edit` commits `site/content.json` to the `main` branch, which triggers a redeploy.
+- The Resend API key lives in `vercel.json`. If it ever needs to be rotated, generate a new key at resend.com and update that one line.
 
 ---
 
@@ -104,5 +107,7 @@ Go to **https://mourningdovedesign.com/edit**, type your edit password, and pres
 - **Reorder business cards** → send `Business Card — print file.pdf` to any print shop (standard 3.5 × 2 in).
 - **Replace the logo embosser insert** → order from https://www.amazon.com/dp/B0CHJZC9PX and upload `Logo — THICK.png` as the artwork.
 - **Change a photo on the website** → replace the matching file in `site/assets/` on GitHub.
-- **Keep the domain alive** → make sure Cloudflare has a valid payment card; it renews automatically each April.
+- **Keep the domain alive** → make sure Cloudflare (mourningdovecj@gmail.com) has a valid payment card; it renews automatically each April.
 - **Instagram feed stopped updating** → check the Apify account is active and the token in `vercel.json` is valid.
+- **Contact form or feedback emails not arriving** → check the Resend account is active at resend.com.
+- **Collect a testimonial** → send the client https://mourningdovedesign.com/feedback.
