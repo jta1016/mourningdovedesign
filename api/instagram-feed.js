@@ -1,5 +1,8 @@
+import { buildFallbackPayload } from "./_gallery-fallback.js";
+
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const STALE_IF_ERROR_MS = 24 * 60 * 60 * 1000;
+const FALLBACK_RETRY_MS = 10 * 60 * 1000;
 const APIFY_TOKEN = process.env.APIFY_TOKEN || "";
 const APIFY_ACTOR = "apify~instagram-scraper";
 const cache = new Map();
@@ -32,7 +35,14 @@ export default async function handler(req, res) {
 
   try {
     const payload = await getInstagramFeed(username, limit);
-    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=43200, stale-while-revalidate=604800");
+    // Cache the fallback briefly so the live feed returns soon after Apify
+    // recovers; cache real feed data for much longer.
+    res.setHeader(
+      "Cache-Control",
+      payload.source === "fallback"
+        ? "public, max-age=0, s-maxage=1800, stale-while-revalidate=86400"
+        : "public, max-age=0, s-maxage=43200, stale-while-revalidate=604800"
+    );
     res.status(200).json(payload);
   } catch (error) {
     console.error("[instagram-feed]", { username, error: error instanceof Error ? error.message : String(error) });
@@ -74,10 +84,26 @@ async function getInstagramFeed(username, limit) {
 
     return result;
   } catch (error) {
+    console.error("[instagram-feed] live fetch failed", {
+      username,
+      error: error instanceof Error ? error.message : String(error),
+    });
+
     if (cached && cached.staleExpiresAt > now) {
       return { ...cached.value, stale: true };
     }
-    throw error;
+
+    const fallback = buildFallbackPayload(username);
+
+    // Negative-cache so a warm instance doesn't launch a new Apify run on
+    // every request while the service is down.
+    cache.set(cacheKey, {
+      expiresAt: now + FALLBACK_RETRY_MS,
+      staleExpiresAt: 0,
+      value: fallback,
+    });
+
+    return fallback;
   }
 }
 
