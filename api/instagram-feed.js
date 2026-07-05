@@ -94,6 +94,7 @@ async function getInstagramFeed(username, limit) {
     }
 
     const fallback = buildFallbackPayload(username);
+    if (!fallback) throw error;
 
     // Negative-cache so a warm instance doesn't launch a new Apify run on
     // every request while the service is down.
