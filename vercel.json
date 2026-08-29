@@ -1,7 +1,7 @@
 {
   "alias": ["mourningdovedesign.vercel.app"],
   "buildCommand": "echo 'static site'",
-  "installCommand": "",
+  "installCommand": "npm install @vercel/blob --no-audit --no-fund",
   "outputDirectory": "site",
   "redirects": [
     {
@@ -14,6 +14,7 @@
   "rewrites": [
     { "source": "/edit", "destination": "/edit.html" },
     { "source": "/api/instagram-feed", "destination": "/api/instagram-feed" },
+    { "source": "/api/refresh-instagram", "destination": "/api/refresh-instagram" },
     { "source": "/api/update-content", "destination": "/api/update-content" },
     { "source": "/api/send-inquiry", "destination": "/api/send-inquiry" },
     { "source": "/feedback", "destination": "/feedback.html" },
@@ -22,10 +23,10 @@
     { "source": "/api/video-proxy", "destination": "/api/video-proxy" }
   ],
   "functions": {
-    "api/instagram-feed.js": { "maxDuration": 60 }
+    "api/instagram-feed.js": { "maxDuration": 60 },
+    "api/refresh-instagram.js": { "maxDuration": 60 }
   },
-  "env": {
-    "APIFY_TOKEN": "apify_api_mIXZpvsWtKRWi6JRN8IrC7G6H2ZpPG0QGFVW",
-    "RESEND_API_KEY": "re_Hui9o51J_NwMe8d2trtSmai2W7r4jVhwt"
-  }
+  "crons": [
+    { "path": "/api/refresh-instagram?username=mourningdovedesign&limit=24", "schedule": "0 12 * * *" }
+  ]
 }

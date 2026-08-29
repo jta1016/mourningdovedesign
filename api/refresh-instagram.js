@@ -1,0 +1,118 @@
+import { put } from "@vercel/blob";
+
+const APIFY_TOKEN = process.env.APIFY_TOKEN || "";
+const APIFY_ACTOR = "apify~instagram-scraper";
+const CRON_SECRET = process.env.CRON_SECRET || "";
+
+export default async function handler(req, res) {
+  const authHeader = req.headers.authorization || "";
+  if (!CRON_SECRET || authHeader !== `Bearer ${CRON_SECRET}`) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+
+  const username = (req.query.username || "").trim().replace(/^@/, "");
+  const limit = clampNumber(req.query.limit, 1, 60, 24);
+
+  if (!username) {
+    res.status(400).json({ error: "Missing required `username` query parameter." });
+    return;
+  }
+
+  try {
+    const items = await fetchViaApify(username, limit);
+
+    const payload = {
+      fetchedAt: new Date().toISOString(),
+      profile: {
+        username,
+        url: `https://www.instagram.com/${username}/`,
+        fullName: items[0]?.ownerFullName || username,
+        avatarUrl: "",
+        bio: "",
+        followerCount: 0,
+        postCount: items.length,
+      },
+      source: "apify",
+      stale: false,
+      items,
+    };
+
+    await put(`instagram-feed/${username}.json`, JSON.stringify(payload), {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "application/json",
+    });
+
+    res.status(200).json({ ok: true, fetchedAt: payload.fetchedAt, count: items.length });
+  } catch (error) {
+    console.error("[refresh-instagram]", { username, error: error instanceof Error ? error.message : String(error) });
+    res.status(502).json({ error: "Refresh failed." });
+  }
+}
+
+async function fetchViaApify(username, limit) {
+  if (!APIFY_TOKEN) throw new Error("APIFY_TOKEN is not set.");
+
+  const response = await fetch(
+    `https://api.apify.com/v2/acts/${APIFY_ACTOR}/run-sync-get-dataset-items?token=${APIFY_TOKEN}&timeout=55&memory=1024`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        directUrls: [`https://www.instagram.com/${username}/`],
+        resultsType: "posts",
+        resultsLimit: limit,
+        proxy: { useApifyProxy: true },
+      }),
+    }
+  );
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Apify error ${response.status}: ${text.slice(0, 300)}`);
+  }
+
+  const raw = await response.json();
+  if (!Array.isArray(raw)) throw new Error("Apify returned unexpected format.");
+
+  return raw.map(normalizeItem).filter(Boolean).sort((a, b) => new Date(b.postedAt) - new Date(a.postedAt));
+}
+
+function proxyUrl(rawUrl) {
+  if (!rawUrl) return "";
+  return `/api/image-proxy?url=${encodeURIComponent(rawUrl)}`;
+}
+
+function videoProxyUrl(rawUrl) {
+  if (!rawUrl) return "";
+  return `/api/video-proxy?url=${encodeURIComponent(rawUrl)}`;
+}
+
+function normalizeItem(item) {
+  if (!item) return null;
+  const imageUrl = item.displayUrl || (item.images && item.images[0]) || "";
+  const thumbnailUrl = item.thumbnailUrl || imageUrl;
+  const isVideo = Boolean(item.isVideo || item.type === "Video");
+
+  return {
+    alt: item.imageAlt || item.caption || "",
+    caption: item.caption || "",
+    height: item.dimensionsHeight || 1,
+    id: String(item.id || item.shortCode || crypto.randomUUID()),
+    imageUrl: proxyUrl(imageUrl),
+    isVideo,
+    permalink: item.url || (item.shortCode ? `https://www.instagram.com/p/${item.shortCode}/` : ""),
+    postedAt: item.timestamp ? new Date(item.timestamp).toISOString() : null,
+    shortcode: item.shortCode || "",
+    thumbnailUrl: proxyUrl(thumbnailUrl),
+    videoUrl: isVideo ? videoProxyUrl(item.videoUrl || "") : "",
+    width: item.dimensionsWidth || 1,
+  };
+}
+
+function clampNumber(value, min, max, fallback) {
+  const parsed = Number.parseInt(value || "", 10);
+  return Number.isNaN(parsed) ? fallback : Math.max(min, Math.min(max, parsed));
+}

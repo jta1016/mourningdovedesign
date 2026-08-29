@@ -62,7 +62,7 @@ mourningdovecj@gmail.com · @mourningdovedesign · mourningdovedesign.com
 
 - The site is **static files hosted on Vercel** (free plan — no monthly cost).
 - The domain **mourningdovedesign.com** is registered at **Cloudflare** — about **$11/year**, current registration runs through **April 26, 2027**. The Cloudflare account is now under mourningdovecj@gmail.com. This is the only recurring cost.
-- The **Instagram section updates itself**: a small service (Apify) checks @mourningdovedesign roughly twice a day and the site shows the latest posts. Post to Instagram and the website follows — nothing to do.
+- The **Instagram section updates itself**: a small service (Apify) checks @mourningdovedesign once a day and the site shows the latest posts. Post to Instagram and the website follows within a day, nothing to do. If you need it to show up sooner (a show, a busy week), ask John to trigger a manual refresh.
 - To change anything on the site: edit the files in the GitHub repo (`site/` folder). Vercel automatically republishes within a minute of any change to the `main` branch.
 - **Contact form**: visitors can submit event inquiries at https://mourningdovedesign.com/contact. Submissions are emailed to mourningdovecj@gmail.com via Resend.
 - **Testimonials page**: https://mourningdovedesign.com/feedback — a simple form (name optional, message required) you can send to clients after an event. Submissions arrive in your inbox labeled "Testimonial."
