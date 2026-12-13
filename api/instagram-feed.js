@@ -23,21 +23,34 @@ export default async function handler(req, res) {
     if (!response.ok) throw new Error(`Blob fetch failed: ${response.status}`);
 
     const payload = await response.json();
-    const items = Array.isArray(payload.items) ? payload.items.slice(0, limit) : [];
+    const items = Array.isArray(payload.items)
+      ? payload.items.filter((item) => item && (item.thumbnailUrl || item.imageUrl)).slice(0, limit)
+      : [];
+    if (!items.length) throw new Error("Stored feed has no usable posts.");
 
     res.setHeader("Cache-Control", "public, max-age=0, s-maxage=43200, stale-while-revalidate=604800");
-    res.status(200).json({ ...payload, items });
+    res.status(200).json({ ...payload, items, lastRefresh: await readStatus(username) });
   } catch (error) {
     console.error("[instagram-feed]", { username, error: error instanceof Error ? error.message : String(error) });
 
     const fallback = buildFallbackPayload(username);
     if (fallback) {
       res.setHeader("Cache-Control", "public, max-age=0, s-maxage=1800, stale-while-revalidate=86400");
-      res.status(200).json(fallback);
+      res.status(200).json({ ...fallback, lastRefresh: await readStatus(username) });
       return;
     }
 
     res.status(502).json({ error: "The gallery is temporarily unavailable right now. Please check back shortly." });
+  }
+}
+
+async function readStatus(username) {
+  try {
+    const blob = await head(`instagram-feed/${username}-status.json`);
+    const response = await fetch(blob.url, { cache: "no-store" });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
   }
 }
 

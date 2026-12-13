@@ -549,7 +549,9 @@ class InstagramGallery extends HTMLElement {
           ? this.items[this.lightboxIndex].id
           : null;
 
-      this.items = Array.isArray(payload.items) ? payload.items : [];
+      this.items = Array.isArray(payload.items)
+        ? payload.items.filter((item) => item && (item.thumbnailUrl || item.imageUrl))
+        : [];
       this.profile = payload.profile || null;
       this.signature = this.items.map((item) => item.id).join("|");
       this.renderMeta(payload);
@@ -600,7 +602,8 @@ class InstagramGallery extends HTMLElement {
     if (cols <= 1) return;
     const tiles = this.gridNode.querySelectorAll(".tile");
     const total = tiles.length;
-    const remainder = total % cols;
+    // Never hide everything: with fewer items than columns, show them all.
+    const remainder = total > cols ? total % cols : 0;
     tiles.forEach((tile, i) => {
       tile.style.display = remainder > 0 && i >= total - remainder ? "none" : "";
     });
