@@ -408,7 +408,7 @@
         <a href="#" onclick="showPage('about'); return false;">About</a>
         <a href="#" onclick="showPage('contact'); return false;">Contact</a>
       </nav>
-      <p class="footer-copy">© 2026 Mourning Dove Design. All rights reserved.</p>
+      <p class="footer-copy">© <span class="copyright-year">2027</span> Mourning Dove Design. All rights reserved.</p>
     </div>
   </footer>
 </div>
@@ -460,7 +460,7 @@
         <a href="#" onclick="showPage('about'); return false;">About</a>
         <a href="#" onclick="showPage('contact'); return false;">Contact</a>
       </nav>
-      <p class="footer-copy">© 2026 Mourning Dove Design. All rights reserved.</p>
+      <p class="footer-copy">© <span class="copyright-year">2027</span> Mourning Dove Design. All rights reserved.</p>
     </div>
   </footer>
 </div>
@@ -545,7 +545,7 @@
         <a href="#" onclick="showPage('about'); return false;">About</a>
         <a href="#" onclick="showPage('contact'); return false;">Contact</a>
       </nav>
-      <p class="footer-copy">© 2026 Mourning Dove Design. All rights reserved.</p>
+      <p class="footer-copy">© <span class="copyright-year">2027</span> Mourning Dove Design. All rights reserved.</p>
     </div>
   </footer>
 </div>
@@ -641,5 +641,6 @@
     })
     .catch(() => {});
 </script>
+<script>document.querySelectorAll('.copyright-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>
